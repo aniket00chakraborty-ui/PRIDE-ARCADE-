@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRIDE ARCADE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100d20;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:28px 12px;background:#211638}
+header h1{font-size:32px;color:#c69aff;margin:5px}
+header p{color:#c5b4df}
+.search{display:block;width:92%;margin:18px auto;padding:14px;border:0;border-radius:12px;font-size:16px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px}
+button{background:#7542b7;color:white;border:0;border-radius:9px;padding:11px;font-weight:bold;cursor:pointer}
+nav button{white-space:nowrap}
+h2{color:#c69aff;padding:0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
+.game{background:#211a38;border:1px solid #493568;border-radius:14px;padding:16px;text-align:center}
+.game .emoji{font-size:38px}
+.game p{font-size:12px;color:#bcb0d0}
+.game button{width:100%;margin-top:5px}
+.fav{background:#44304f;margin-top:7px}
+footer{text-align:center;padding:25px;color:#aa9bbb}
+</style>
+</head>
+<body>
+<header>
+<h1>🎮 PRIDE ARCADE</h1>
+<p>PLAY • EXPLORE • COMPETE</p>
+</header>
+
+<input class="search" id="search" placeholder="🔎 Search games..." oninput="render()">
+
+<nav id="categories"></nav>
+
+<h2 id="heading">🔥 All Games</h2>
+<div class="grid" id="games"></div>
+
+<footer>© 2026 PRIDE ARCADE<br>Gaming for Everyone 🌈</footer>
+
+<script>
+const categories=[
+"All Games","Board Games","Card Games","Arcade",
+"Sports","Racing","Puzzle","Quiz & Trivia",
+"Party Games","Strategy","Adventure","Simulation",
+"Casual & Challenge"
+];
+
+const games=[
+["🎲","Ludo","Board Games","https://www.ludoking.com/"],
+["♟️","Chess","Board Games","https://www.chess.com/play"],
+["🀄","Mahjong","Board Games","https://www.mahjong.com/"],
+["⚫","Checkers","Board Games","https://www.playok.com/en/checkers/"],
+["🎯","Dominoes","Board Games","https://www.playok.com/en/domino/"],
+["🎱","8 Ball Pool","Sports","https://www.miniclip.com/"],
+["🏓","Table Tennis","Sports","https://www.crazygames.com/"],
+["⚽","Football","Sports","https://www.crazygames.com/"],
+["🏀","Basketball","Sports","https://www.crazygames.com/"],
+["🏏","Cricket","Sports","https://www.crazygames.com/"],
+["🏎️","Car Racing","Racing","https://www.crazygames.com/"],
+["🏍️","Bike Racing","Racing","https://www.crazygames.com/"],
+["🐍","Snake","Arcade","https://playsnake.org/"],
+["⭕","Tic Tac Toe","Arcade","https://playtictactoe.org/"],
+["👾","Space Shooter","Arcade","https://www.crazygames.com/"],
+["🧱","Brick Breaker","Arcade","https://www.crazygames.com/"],
+["🧩","Jigsaw Puzzle","Puzzle","https://www.jigsawplanet.com/"],
+["🔢","Sudoku","Puzzle","https://sudoku.com/"],
+["🔤","Word Search","Puzzle","https://thewordsearch.com/"],
+["🧠","Quiz","Quiz & Trivia","https://www.sporcle.com/"],
+["🌍","Geography Quiz","Quiz & Trivia","https://www.geoguessr.com/"],
+["🎨","Drawing Game","Party Games","https://skribbl.io/"],
+["💬","Guess the Word","Party Games","https://garticphone.com/"],
+["🃏","Card Games","Card Games","https://www.solitaireparadise.com/"],
+["🎮","Mini Games","Casual & Challenge","https://www.crazygames.com/"],
+["🏰","Strategy Games","Strategy","https://www.crazygames.com/"],
+["🗺️","Adventure Games","Adventure","https://www.crazygames.com/"],
+["🌾","Farming Games","Simulation","https://www.crazygames.com/"],
+["⚡","Reaction Test","Casual & Challenge","https://humanbenchmark.com/"],
+["🧩","Memory Game","Casual & Challenge","https://www.memozor.com/"]
+];
+
+let active="All Games";
+let favourites=JSON.parse(localStorage.getItem("prideFavs")||"[]");
+
+const nav=document.getElementById("categories");
+categories.forEach(c=>{
+let b=document.createElement("button");
+b.textContent=c;
+b.onclick=()=>{active=c;render()};
+nav.appendChild(b);
+});
+
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=games.filter(g=>
+(active==="All Games"||g[2]===active)&&
+g[1].toLowerCase().includes(q)
+);
+document.getElementById("heading").textContent=
+active==="All Games"?"🔥 All Games":"🎮 "+active;
+document.getElementById("games").innerHTML="";
+list.forEach(g=>{
+let d=document.createElement("div");
+d.className="game";
+d.innerHTML=`<div class="emoji">${g[0]}</div>
+<h3>${g[1]}</h3><p>${g[2]}</p>
+<button onclick="window.open('${g[3]}','_blank')">PLAY NOW</button>
+<button class="fav" onclick="toggleFav('${g[1]}')">
+${favourites.includes(g[1])?"❤️ Saved":"♡ Favourite"}</button>`;
+document.getElementById("games").appendChild(d);
+});
+}
+function toggleFav(name){
+if(favourites.includes(name))favourites=favourites.filter(x=>x!==name);
+else favourites.push(name);
+localStorage.setItem("prideFavs",JSON.stringify(favourites));
+render();
+}
+function render(){ 
+let q=document.getElementById("search").value.toLowerCase();
+let list=games.filter(g=>(active==="All Games"||g[2]===active)&&g[1].toLowerCase().includes(q));
+document.getElementById("heading").textContent=active==="All Games"?"🔥 All Games":"🎮 "+active;
+document.getElementById("games").innerHTML=list.map(g=>`
+<div class="game"><div class="emoji">${g[0]}</div>
+<h3>${g[1]}</h3><p>${g[2]}</p>
+<button onclick="window.open('${g[3]}','_blank')">PLAY NOW</button>
+<button class="fav" onclick="toggleFav('${g[1]}')">${favourites.includes(g[1])?"❤️ Saved":"♡ Favourite"}</button>
+</div>`).join("");
+}
+render();
+</script>
+</body>
+</html>
