@@ -5,50 +5,208 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PRIDE ARCADE</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100d20;color:white;font-family:Arial,sans-serif}
-  header{
-  background-image:
-    linear-gradient(rgba(16,13,32,0.25),rgba(16,13,32,0.55)),
-    url('phoenix.png');
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
-  min-height:300px;
-  padding:60px 12px;
-  }
-header{text-align:center;padding:28px 12px;background:#211638}
-header h1{font-size:32px;color:#c69aff;margin:5px}
-header p{color:#c5b4df}
-.search{display:block;width:92%;margin:18px auto;padding:14px;border:0;border-radius:12px;font-size:16px}
-nav{display:flex;gap:8px;overflow-x:auto;padding:10px}
-button{background:#7542b7;color:white;border:0;border-radius:9px;padding:11px;font-weight:bold;cursor:pointer}
-nav button{white-space:nowrap}
-h2{color:#c69aff;padding:0 14px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
-.game{background:#211a38;border:1px solid #493568;border-radius:14px;padding:16px;text-align:center}
-.game .emoji{font-size:38px}
-.game p{font-size:12px;color:#bcb0d0}
-.game button{width:100%;margin-top:5px}
-.fav{background:#44304f;margin-top:7px}
-footer{text-align:center;padding:25px;color:#aa9bbb}
+
+body{
+  margin:0;
+  color:white;
+  font-family:Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 5% 15%,#ff315b55,transparent 38%),
+    radial-gradient(ellipse at 95% 15%,#ffb52e55,transparent 38%),
+    radial-gradient(ellipse at 15% 80%,#21d68b55,transparent 38%),
+    radial-gradient(ellipse at 90% 85%,#368bff66,transparent 38%),
+    radial-gradient(ellipse at 50% 50%,#a13dff33,transparent 55%),
+    linear-gradient(135deg,#100b22,#18243c,#25102f,#102b36);
+  background-attachment:fixed;
+}
+
+header{
+  text-align:center;
+  min-height:330px;
+  padding:65px 12px 40px;
+  background:
+    linear-gradient(to bottom,rgba(8,5,20,.12),rgba(8,5,20,.75)),
+    url('phonix.png') center 38% / cover no-repeat;
+  border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,violet) 1;
+}
+
+header h1{
+  font-size:clamp(32px,7vw,60px);
+  font-weight:900;
+  letter-spacing:3px;
+  margin:8px;
+  background:linear-gradient(90deg,
+    #ff315b,#ff9e28,#ffe34b,
+    #42ed91,#38caff,#a77aff,#ff65d5);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 3px 9px #000);
+}
+
+header p{
+  color:white;
+  font-weight:bold;
+  letter-spacing:3px;
+  text-shadow:0 2px 8px black;
+}
+
+.search{
+  display:block;
+  width:92%;
+  max-width:600px;
+  margin:20px auto;
+  padding:15px;
+  border:2px solid #ff8be5;
+  border-radius:30px;
+  font-size:16px;
+  background:#17132de8;
+  color:white;
+  outline:none;
+}
+
+.search::placeholder{color:#d6c8e9}
+
+nav{
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:12px;
+  scrollbar-width:thin;
+}
+
+button{
+  background:linear-gradient(110deg,#ff477e,#994eff,#287dff);
+  color:white;
+  border:0;
+  border-radius:12px;
+  padding:11px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+nav button{
+  white-space:nowrap;
+  flex-shrink:0;
+  border:1px solid #ffffff55;
+  background:#ffffff20;
+}
+
+nav button.active,
+nav button:hover{
+  background:linear-gradient(90deg,#ff477e,#ff9d35,#8c50ff,#268dff);
+  border:1px solid white;
+}
+
+h2{
+  color:#fff;
+  padding:5px 14px;
+  text-shadow:0 2px 8px #000;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  padding:12px;
+}
+
+.game{
+  background:linear-gradient(145deg,#ffffff26,#111127dd);
+  border:1px solid #ffffff40;
+  border-radius:16px;
+  padding:16px 12px;
+  text-align:center;
+  box-shadow:0 5px 18px #0005;
+  transition:transform .2s,border-color .2s;
+}
+
+.game:hover{
+  transform:translateY(-4px);
+  border-color:#ff8be5;
+}
+
+.game .emoji{
+  font-size:38px;
+  margin-bottom:8px;
+}
+
+.game h3{
+  font-size:15px;
+  min-height:35px;
+  margin:7px 0;
+  color:white;
+}
+
+.game p{
+  font-size:12px;
+  color:#ded1f3;
+}
+
+.game button{
+  width:100%;
+  margin-top:6px;
+  padding:10px;
+}
+
+.game .fav{
+  background:linear-gradient(90deg,#6e376d,#49305f);
+  border:1px solid #ffffff35;
+}
+
+.empty{
+  display:none;
+  text-align:center;
+  padding:35px 15px;
+  color:white;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  margin-top:20px;
+  background:#10091dcc;
+  border-top:2px solid #ffffff35;
+  color:#eee;
+  line-height:1.8;
+}
+
+@media(min-width:650px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media(min-width:950px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>🎮 PRIDE ARCADE</h1>
+<h1>🌈 PRIDE ARCADE</h1>
 <p>PLAY • EXPLORE • COMPETE</p>
 </header>
 
-<input class="search" id="search" placeholder="🔎 Search games..." oninput="render()">
+<input class="search" id="search"
+placeholder="🔎 Search games..."
+oninput="render()">
 
 <nav id="categories"></nav>
 
 <h2 id="heading">🔥 All Games</h2>
-<div class="grid" id="games"></div>
 
-<footer>© 2026 PRIDE ARCADE<br>Gaming for Everyone</footer>
+<div class="grid" id="games"></div>
+<div class="empty" id="empty">No games found!</div>
+
+<footer>
+© 2026 PRIDE ARCADE<br>
+Gaming for Everyone 🌈
+</footer>
 
 <script>
 const categories=[
@@ -284,45 +442,113 @@ const games=[
 ];
 
 let active="All Games";
-let favourites=JSON.parse(localStorage.getItem("prideFavs")||"[]");
+
+let favourites=JSON.parse(
+  localStorage.getItem("prideFavs")||"[]"
+);
 
 const nav=document.getElementById("categories");
-categories.forEach(c=>{
-let b=document.createElement("button");
-b.textContent=c;
-b.onclick=()=>{active=c;render()};
-nav.appendChild(b);
-});
+
+function renderCategories(){
+  nav.innerHTML="";
+
+  const allCategories=["All Games","❤️ Favourites",...categories.slice(1)];
+
+  allCategories.forEach(c=>{
+    let b=document.createElement("button");
+    b.textContent=c;
+    b.className=active===c?"active":"";
+    b.onclick=()=>{
+      active=c;
+      render();
+    };
+    nav.appendChild(b);
+  });
+}
 
 function toggleFav(name){
-if(favourites.includes(name))
-favourites=favourites.filter(x=>x!==name);
-else favourites.push(name);
-localStorage.setItem("prideFavs",JSON.stringify(favourites));
-render();
+  if(favourites.includes(name)){
+    favourites=favourites.filter(x=>x!==name);
+  }else{
+    favourites.push(name);
+  }
+
+  localStorage.setItem(
+    "prideFavs",
+    JSON.stringify(favourites)
+  );
+
+  render();
 }
 
 function render(){
-let q=document.getElementById("search").value.toLowerCase();
-let list=games.filter(g=>
-(active==="All Games"||g[2]===active)&&
-g[1].toLowerCase().includes(q)
-);
-document.getElementById("heading").textContent=
-active==="All Games"?"🔥 All Games":"🎮 "+active;
-document.getElementById("games").innerHTML=list.length?
-list.map(g=>`
-<div class="game">
-<div class="emoji">${g[0]}</div>
-<h3>${g[1]}</h3>
-<p>${g[2]}</p>
-<button onclick="window.open('${g[3]}','_blank')">PLAY NOW</button>
-<button class="fav" onclick="toggleFav('${g[1]}')">
-${favourites.includes(g[1])?"❤️ Saved":"♡ Favourite"}
-</button>
-</div>`).join(""):'<div style="padding:25px">No games found</div>';
+  const q=document.getElementById("search")
+    .value.toLowerCase();
+
+  const list=games.filter(g=>{
+    const categoryMatch=
+      active==="All Games" ||
+      (active==="❤️ Favourites"
+        ? favourites.includes(g[1])
+        : g[2]===active);
+
+    return categoryMatch &&
+      (g[1].toLowerCase().includes(q) ||
+       g[2].toLowerCase().includes(q));
+  });
+
+  document.getElementById("heading").textContent=
+    active==="All Games"?"🔥 All Games":
+    active==="❤️ Favourites"?"❤️ Favourite Games":
+    "🎮 "+active;
+
+  const container=document.getElementById("games");
+  const empty=document.getElementById("empty");
+
+  container.innerHTML="";
+
+  if(list.length===0){
+    empty.style.display="block";
+    empty.textContent="No games found!";
+    return;
+  }
+
+  empty.style.display="none";
+
+  list.forEach(g=>{
+    const card=document.createElement("div");
+    card.className="game";
+
+    const emoji=document.createElement("div");
+    emoji.className="emoji";
+    emoji.textContent=g[0];
+
+    const title=document.createElement("h3");
+    title.textContent=g[1];
+
+    const category=document.createElement("p");
+    category.textContent=g[2];
+
+    const play=document.createElement("button");
+    play.textContent="▶ PLAY NOW";
+    play.onclick=()=>{
+      window.open(g[3],"_blank","noopener,noreferrer");
+    };
+
+    const fav=document.createElement("button");
+    fav.className="fav";
+    fav.textContent=favourites.includes(g[1])
+      ?"❤️ Saved":"♡ Favourite";
+    fav.onclick=()=>toggleFav(g[1]);
+
+    card.append(emoji,title,category,play,fav);
+    container.appendChild(card);
+  });
 }
+
+renderCategories();
 render();
 </script>
+
 </body>
 </html>
