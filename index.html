@@ -201,12 +201,60 @@ footer{
 @media(min-width:950px){
   .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* PRIDE ARCADE UNO ADDITION */
+
+#unoScreen{
+  display:none;
+  min-height:75vh;
+  padding:25px 15px;
+  text-align:center;
+}
+
+.uno-box{
+  max-width:500px;
+  margin:25px auto;
+  padding:25px 18px;
+  border:1px solid #ffffff45;
+  border-radius:22px;
+  background:linear-gradient(145deg,#ffffff24,#100b22dd);
+  box-shadow:0 8px 30px #0007;
+}
+
+.uno-logo{
+  font-size:clamp(28px,8vw,42px);
+  font-weight:900;
+  letter-spacing:2px;
+  background:linear-gradient(90deg,#ff315b,#ffb52e,#ffe34b,#42ed91,#38caff,#a77aff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.uno-cards{
+  font-size:55px;
+  margin:25px 0;
+}
+
+.uno-menu-button{
+  display:block;
+  width:100%;
+  max-width:300px;
+  margin:13px auto;
+  padding:15px;
+  font-size:15px;
+}
+
+.uno-back{
+  background:#ffffff20;
+  border:1px solid #ffffff55;
+}
 </style>
 </head>
 
 <body>
 
-<header>
+<header id="mainHeader">
 <h1 class="logo">PRIDE ARCADE</h1>
 <p>PLAY • EXPLORE • COMPETE</p>
 </header>
@@ -222,7 +270,39 @@ oninput="render()">
 <div class="grid" id="games"></div>
 <div class="empty" id="empty">No games found!</div>
 
-<footer>
+<!-- PRIDE ARCADE UNO SCREEN -->
+
+<div id="unoScreen">
+  <div class="uno-box">
+
+    <div class="uno-logo">🌈 PRIDE ARCADE UNO</div>
+
+    <p>PLAY • CONNECT • COMPETE</p>
+
+    <div class="uno-cards">🟥 🟦 🟩 🟨</div>
+
+    <h2>Ready to Play?</h2>
+
+    <button class="uno-menu-button" onclick="startUno()">
+      ▶ PLAY NOW
+    </button>
+
+    <button class="uno-menu-button" onclick="showRooms()">
+      CREATE ROOM
+    </button>
+
+    <button class="uno-menu-button" onclick="showRooms()">
+      JOIN ROOM
+    </button>
+
+    <button class="uno-menu-button uno-back" onclick="closeUno()">
+      ← BACK TO ARCADE
+    </button>
+
+  </div>
+</div>
+
+<footer id="mainFooter">
 © 2026 PRIDE ARCADE<br>
 Gaming for Everyone 🌈
 </footer>
@@ -236,6 +316,7 @@ const categories=[
 ];
 
 const games=[
+["🃏","PRIDE ARCADE UNO","Card Games","#uno"],
 ["🧱","Bloxd.io","Adventure","https://www.crazygames.com/game/bloxdhop-io"],
 ["⛏️","Miniblox","Adventure","https://www.crazygames.com/game/miniblox"],
 ["🧠","Steal Brainrot Online","Casual & Challenge","https://www.crazygames.com/game/steal-brainrot-online"],
@@ -356,8 +437,13 @@ function render(){
 
     const play=document.createElement("button");
     play.textContent="▶ PLAY NOW";
+
     play.onclick=()=>{
-      window.open(g[3],"_blank","noopener,noreferrer");
+      if(g[1]==="PRIDE ARCADE UNO"){
+        showUno();
+      }else{
+        window.open(g[3],"_blank","noopener,noreferrer");
+      }
     };
 
     const fav=document.createElement("button");
@@ -369,6 +455,42 @@ function render(){
     card.append(emoji,title,category,play,fav);
     container.appendChild(card);
   });
+}
+
+/* UNO SCREEN FUNCTIONS */
+
+function showUno(){
+  document.getElementById("mainHeader").style.display="none";
+  document.getElementById("search").style.display="none";
+  document.getElementById("categories").style.display="none";
+  document.getElementById("heading").style.display="none";
+  document.getElementById("games").style.display="none";
+  document.getElementById("empty").style.display="none";
+  document.getElementById("mainFooter").style.display="none";
+
+  document.getElementById("unoScreen").style.display="block";
+  window.scrollTo(0,0);
+}
+
+function closeUno(){
+  document.getElementById("mainHeader").style.display="";
+  document.getElementById("search").style.display="";
+  document.getElementById("categories").style.display="";
+  document.getElementById("heading").style.display="";
+  document.getElementById("games").style.display="";
+  document.getElementById("mainFooter").style.display="";
+
+  document.getElementById("unoScreen").style.display="none";
+  render();
+  window.scrollTo(0,0);
+}
+
+function startUno(){
+  alert("UNO game setup will be connected in the next step.");
+}
+
+function showRooms(){
+  alert("Create Room and Join Room will be connected in the next step.");
 }
 
 renderCategories();
