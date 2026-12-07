@@ -3,294 +3,423 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#100b22">
-<title>PRIDE ARCADE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090817">
+<title>PRIDE ARCADE | Neon Nexus</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
 *{box-sizing:border-box}
 
+:root{
+ --bg:#090817;
+ --panel:#151329;
+ --panel2:#1d1937;
+ --purple:#a879ff;
+ --pink:#ff65c8;
+ --cyan:#55e5ff;
+ --muted:#aaa4c5;
+}
+
 body{
  margin:0;
+ min-height:100vh;
+ padding-bottom:105px;
+ background:
+ radial-gradient(ellipse at 0% 5%,#7434b533,transparent 35%),
+ radial-gradient(ellipse at 100% 30%,#176b9b33,transparent 35%),
+ radial-gradient(ellipse at 50% 100%,#9e267533,transparent 40%),
+ var(--bg);
  color:white;
  font-family:Arial,sans-serif;
- background:
- radial-gradient(ellipse at 5% 15%,#ff315b55,transparent 38%),
- radial-gradient(ellipse at 95% 15%,#ffb52e55,transparent 38%),
- radial-gradient(ellipse at 15% 80%,#21d68b55,transparent 38%),
- radial-gradient(ellipse at 90% 85%,#368bff66,transparent 38%),
- radial-gradient(ellipse at 50% 50%,#a13dff33,transparent 55%),
- linear-gradient(135deg,#100b22,#18243c,#25102f,#102b36);
- background-attachment:fixed;
- min-height:100vh;
- padding-bottom:95px;
+ overflow-x:hidden;
 }
+
+button,input{font:inherit}
+button{color:inherit}
+
+/* HEADER */
 
 header{
+ position:relative;
+ min-height:285px;
+ padding:45px 20px 30px;
+ display:flex;
+ flex-direction:column;
+ justify-content:flex-end;
  text-align:center;
- min-height:400px;
- padding:85px 12px 55px;
  background:
- linear-gradient(to bottom,rgba(8,5,20,.08),rgba(8,5,20,.35),rgba(8,5,20,.82)),
- url('phoenix-new.png');
- background-size:cover;
- background-position:center 38%;
- background-repeat:no-repeat;
- border-bottom:4px solid transparent;
- border-image:linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,violet) 1;
+ linear-gradient(to bottom,#09081722,#09081766,#090817),
+ url('phoenix-new.png') center 38%/cover no-repeat;
+ border-bottom:1px solid #a879ff66;
 }
 
-@media(max-width:600px){
- header{
-  min-height:320px;
-  padding:75px 12px 40px;
-  background-position:center center;
- }
+.header-top{
+ position:absolute;
+ top:15px;
+ left:17px;
+ right:17px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+
+.brand-small{
+ font-size:11px;
+ letter-spacing:3px;
+ font-weight:900;
+ color:#fff;
+}
+
+.status{
+ padding:7px 11px;
+ border:1px solid #ffffff35;
+ border-radius:30px;
+ background:#090817aa;
+ font-size:10px;
+ color:#72f5c1;
 }
 
 header h1{
- font-size:clamp(32px,7vw,60px);
- font-weight:900;
- letter-spacing:3px;
- margin:8px;
- background:linear-gradient(90deg,#ff315b,#ff9e28,#ffe34b,#42ed91,#38caff,#a77aff,#ff65d5);
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
- filter:drop-shadow(0 3px 9px #000);
-}
-
-header p{
- color:white;
- font-weight:bold;
- letter-spacing:3px;
- text-shadow:0 2px 8px black;
-}
-
-/* MAIN CONTENT */
-
-main{
- width:100%;
- max-width:1100px;
- margin:auto;
- padding:15px 14px 30px;
-}
-
-/* SEARCH */
-
-.search{
- display:block;
- width:100%;
- max-width:600px;
- margin:18px auto 32px;
- padding:15px 19px;
- border:2px solid #ff8be5;
- border-radius:30px;
- font-size:16px;
- background:#17132de8;
- color:white;
- outline:none;
- box-shadow:0 5px 20px #0004;
-}
-
-.search::placeholder{color:#d6c8e9}
-
-/* ALL GAMES TITLE */
-
-.page-title{
- text-align:center;
- font-size:clamp(29px,7vw,43px);
+ font-size:clamp(32px,8vw,49px);
  font-weight:1000;
- letter-spacing:3px;
- margin:25px 0 12px;
- background:linear-gradient(90deg,#ff477e,#ffbd43,#54e6c1,#66b5ff,#d18aff);
+ letter-spacing:2px;
+ margin:8px 0;
+ background:linear-gradient(90deg,#ff65c8,#a879ff,#55e5ff);
  -webkit-background-clip:text;
  background-clip:text;
  color:transparent;
  filter:drop-shadow(0 3px 12px #000);
 }
 
-.page-subtitle{
- text-align:center;
- color:#e1d5f4;
- font-size:13px;
- letter-spacing:1.5px;
- margin-bottom:28px;
+header p{
+ font-size:10px;
+ letter-spacing:4px;
+ color:#e5dcff;
+ font-weight:bold;
+ margin:5px 0;
+}
+
+/* MAIN */
+
+main{
+ width:100%;
+ max-width:900px;
+ margin:auto;
+ padding:15px 17px 30px;
+}
+
+.page-section{display:none;min-height:400px}
+.page-section.active{display:block}
+
+/* WELCOME */
+
+.welcome{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ margin:12px 0 22px;
+}
+
+.welcome h2{
+ font-size:21px;
+ margin:0 0 7px;
+}
+
+.welcome p{
+ color:var(--muted);
+ font-size:12px;
+ margin:0;
+}
+
+.player-chip{
+ border:1px solid #a879ff55;
+ border-radius:30px;
+ background:#a879ff16;
+ padding:9px 12px;
+ font-size:11px;
+ color:#e9d8ff;
+ white-space:nowrap;
+}
+
+/* FEATURE BANNER */
+
+.feature{
+ position:relative;
+ overflow:hidden;
+ min-height:165px;
+ border:1px solid #ffffff20;
+ border-radius:23px;
+ padding:22px;
+ margin-bottom:24px;
+ background:
+ radial-gradient(circle at 90% 20%,#55e5ff55,transparent 35%),
+ linear-gradient(125deg,#43216c,#201c49 55%,#102b49);
+ box-shadow:0 12px 35px #0005;
+}
+
+.feature:after{
+ content:"🎮";
+ position:absolute;
+ right:12px;
+ bottom:3px;
+ font-size:100px;
+ opacity:.22;
+ transform:rotate(-12deg);
+}
+
+.feature-content{position:relative;z-index:1}
+
+.feature-tag{
+ display:inline-block;
+ padding:6px 10px;
+ border-radius:20px;
+ background:#ffffff20;
+ font-size:9px;
+ letter-spacing:2px;
+ font-weight:bold;
+}
+
+.feature h2{
+ font-size:23px;
+ margin:13px 0 6px;
+}
+
+.feature p{
+ max-width:230px;
+ color:#ddd5f4;
+ font-size:11px;
+ line-height:1.6;
+ margin:0;
+}
+
+.feature-button{
+ display:inline-block;
+ margin-top:13px;
+ padding:9px 17px;
+ border-radius:30px;
+ background:linear-gradient(90deg,var(--pink),var(--purple));
+ color:white;
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+
+/* SEARCH */
+
+.search-wrap{
+ position:relative;
+ margin:20px 0 25px;
+}
+
+.search-icon{
+ position:absolute;
+ left:17px;
+ top:50%;
+ transform:translateY(-50%);
+ font-size:17px;
+}
+
+.search{
+ width:100%;
+ padding:15px 17px 15px 47px;
+ border:1px solid #a879ff55;
+ border-radius:16px;
+ outline:none;
+ color:white;
+ background:#17142be8;
+ box-shadow:0 5px 20px #0003;
+}
+
+.search:focus{border-color:var(--cyan)}
+.search::placeholder{color:#aaa2c5}
+
+/* TITLES */
+
+.section-heading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin:25px 0 15px;
+}
+
+.section-heading h2{
+ font-size:17px;
+ margin:0;
+ letter-spacing:1px;
+}
+
+.section-heading span{
+ font-size:10px;
+ color:var(--cyan);
+ letter-spacing:1px;
 }
 
 /* GAME AREA */
 
-#gameArea{
- min-height:230px;
- padding:15px 5px;
-}
+#gameArea{min-height:150px}
 
 .empty{
  text-align:center;
- padding:45px 15px;
- color:#ded1f3;
- border:1px dashed #ffffff40;
- border-radius:16px;
- background:#ffffff0d;
- max-width:600px;
- margin:20px auto;
+ padding:35px 15px;
+ border:1px dashed #ffffff30;
+ border-radius:19px;
+ background:#ffffff08;
 }
 
-.empty h2{margin-top:0}
-
-/* PAGE SECTIONS */
-
-.page-section{
- display:none;
- min-height:350px;
- padding:15px 5px;
-}
-
-.page-section.active{display:block}
-
-.section-title{
- text-align:center;
- font-size:27px;
- font-weight:900;
- margin:20px 0 25px;
- background:linear-gradient(90deg,#ff8bd5,#b68bff,#66c9ff);
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
-}
+.empty-icon{font-size:42px}
+.empty h3{font-size:17px;margin:12px 0 7px}
+.empty p{font-size:12px;color:var(--muted);line-height:1.6}
 
 /* CATEGORY GRID */
 
 .category-grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
- gap:13px;
- max-width:700px;
- margin:auto;
+ gap:12px;
 }
 
 .category-card{
- background:linear-gradient(145deg,#ffffff24,#17132de8);
- border:1px solid #ffffff35;
- border-radius:16px;
- padding:20px 10px;
- text-align:center;
- cursor:pointer;
- transition:.2s;
- min-height:105px;
+ position:relative;
+ overflow:hidden;
+ min-height:112px;
+ padding:17px 13px;
  display:flex;
  flex-direction:column;
- align-items:center;
  justify-content:center;
+ align-items:flex-start;
  gap:9px;
+ border:1px solid #ffffff20;
+ border-radius:18px;
+ background:linear-gradient(145deg,#211b3e,#111024);
+ cursor:pointer;
+ transition:transform .2s,border-color .2s;
 }
 
-.category-card:active{
- transform:scale(.96);
- background:#ffffff35;
+.category-card:active{transform:scale(.96)}
+.category-card.selected{border-color:var(--cyan);background:#30234d}
+
+.category-card:after{
+ content:"";
+ position:absolute;
+ width:75px;
+ height:75px;
+ right:-25px;
+ bottom:-30px;
+ border-radius:50%;
+ background:var(--glow,#a879ff);
+ filter:blur(35px);
+ opacity:.35;
 }
 
-.category-icon{font-size:27px}
+.category-icon{
+ position:relative;
+ z-index:1;
+ font-size:25px;
+}
 
 .category-name{
- font-size:14px;
+ position:relative;
+ z-index:1;
+ font-size:12px;
  font-weight:bold;
 }
 
-/* TELEGRAM PROFILE */
+/* OTHER SECTIONS */
+
+.section-title{
+ font-size:23px;
+ text-align:center;
+ letter-spacing:1px;
+ margin:25px 0;
+ background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+
+.placeholder{
+ text-align:center;
+ padding:35px 18px;
+ margin:20px 0;
+ border:1px solid #ffffff22;
+ border-radius:22px;
+ background:linear-gradient(145deg,#211b3e,#111024);
+ box-shadow:0 10px 30px #0004;
+}
+
+.big-icon{font-size:48px;margin-bottom:12px}
+.placeholder h3{font-size:18px;margin:10px 0}
+.placeholder p{font-size:12px;line-height:1.7;color:var(--muted)}
+
+.coming-soon{
+ display:inline-block;
+ margin-top:12px;
+ padding:10px 17px;
+ border-radius:30px;
+ background:linear-gradient(90deg,#ff65c8,#865aff);
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+
+/* PROFILE */
 
 #profile{
  display:none;
- width:100%;
- max-width:600px;
- margin:18px auto;
  padding:20px;
- border:1px solid #ffffff55;
- border-radius:18px;
- background:linear-gradient(145deg,#ffffff25,#100b22dd);
- box-shadow:0 8px 25px #0004;
+ border:1px solid #a879ff55;
+ border-radius:20px;
+ background:linear-gradient(145deg,#272044,#131126);
 }
 
 .profile-top{
  display:flex;
  align-items:center;
- gap:13px;
+ gap:15px;
 }
 
 #playerPhoto{
- width:75px;
- height:75px;
+ width:70px;
+ height:70px;
  border-radius:50%;
  object-fit:cover;
- border:3px solid #ff8be5;
- background:#333;
+ border:3px solid var(--pink);
+ background:#29233f;
 }
 
 .profile-label{
- font-size:10px;
- color:#ffb9e8;
- margin-bottom:3px;
-}
-
-#playerName{
- font-size:18px;
- font-weight:bold;
-}
-
-#playerUsername{
- font-size:13px;
- color:#ddd;
- margin-top:5px;
-}
-
-#playerId{
- font-size:11px;
- color:#bbb;
- margin-top:5px;
- overflow-wrap:anywhere;
-}
-
-/* PLACEHOLDER PAGES */
-
-.placeholder{
- text-align:center;
- max-width:600px;
- margin:25px auto;
- padding:35px 15px;
- background:linear-gradient(145deg,#ffffff18,#100b22aa);
- border:1px solid #ffffff35;
- border-radius:18px;
- color:#e1d5f4;
- box-shadow:0 8px 25px #0004;
-}
-
-.placeholder .big-icon{
- font-size:48px;
- margin-bottom:12px;
-}
-
-.placeholder h3{
- color:white;
- font-size:21px;
- letter-spacing:1px;
- margin:12px 0;
-}
-
-.coming-soon{
- display:inline-block;
- margin-top:12px;
- padding:10px 20px;
- border-radius:30px;
- background:linear-gradient(90deg,#ff477e,#994eff,#438bff);
- color:white;
- font-weight:900;
- font-size:12px;
+ font-size:9px;
  letter-spacing:2px;
- box-shadow:0 4px 15px #0005;
+ color:var(--pink);
+ margin-bottom:5px;
 }
 
-/* BOTTOM NAVIGATION */
+#playerName{font-size:17px;font-weight:bold}
+#playerUsername{font-size:12px;color:#c7bce0;margin-top:5px}
+#playerId{font-size:10px;color:#938ba9;margin-top:5px;overflow-wrap:anywhere}
+
+/* TOAST */
+
+#toast{
+ position:fixed;
+ z-index:2000;
+ left:50%;
+ bottom:105px;
+ transform:translateX(-50%);
+ padding:12px 18px;
+ border:1px solid #a879ff77;
+ border-radius:30px;
+ background:#21183b;
+ color:white;
+ font-size:12px;
+ box-shadow:0 5px 20px #0008;
+ display:none;
+ white-space:nowrap;
+}
+
+/* BOTTOM NAV */
 
 .bottom-nav{
  position:fixed;
@@ -300,19 +429,18 @@ main{
  z-index:1000;
  display:grid;
  grid-template-columns:repeat(5,1fr);
- gap:0;
- padding:9px 4px calc(9px + env(safe-area-inset-bottom));
- background:rgba(15,9,33,.96);
- border-top:1px solid #ffffff35;
- backdrop-filter:blur(18px);
- box-shadow:0 -5px 25px #0007;
+ padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+ background:#100e20ed;
+ border-top:1px solid #ffffff25;
+ backdrop-filter:blur(20px);
+ box-shadow:0 -7px 25px #0007;
 }
 
 .nav-item{
- background:transparent;
+ min-width:0;
  border:0;
- color:#bcb1d3;
- border-radius:12px;
+ background:transparent;
+ color:#938cae;
  padding:7px 2px;
  display:flex;
  flex-direction:column;
@@ -320,43 +448,42 @@ main{
  justify-content:center;
  gap:5px;
  cursor:pointer;
- min-width:0;
+ border-radius:13px;
 }
 
-.nav-item .nav-icon{
- font-size:21px;
- line-height:1.2;
-}
-
-.nav-item .nav-label{
- font-size:10px;
- font-weight:bold;
- white-space:nowrap;
-}
+.nav-icon{font-size:21px}
+.nav-label{font-size:9px;font-weight:bold;white-space:nowrap}
 
 .nav-item.active{
- color:#ff91d4;
- background:linear-gradient(135deg,#ff477e22,#994eff33);
+ color:white;
+ background:linear-gradient(135deg,#a879ff35,#ff65c825);
 }
 
 .nav-item.active .nav-icon{
- filter:drop-shadow(0 0 7px #ff73d8);
+ filter:drop-shadow(0 0 8px #c28aff);
 }
 
 footer{
  text-align:center;
- padding:25px;
- margin-top:20px;
- background:#10091dcc;
- border-top:2px solid #ffffff35;
- color:#eee;
+ color:#89829f;
+ font-size:11px;
  line-height:1.8;
+ padding:22px 10px;
+ border-top:1px solid #ffffff18;
 }
 
-@media(min-width:600px){
- .category-grid{
-  grid-template-columns:repeat(3,minmax(0,1fr));
- }
+/* TABLET AND DESKTOP */
+
+@media(min-width:650px){
+ header{min-height:370px}
+ main{padding-left:25px;padding-right:25px}
+ .category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .feature{min-height:190px;padding:30px}
+ .feature h2{font-size:28px}
+}
+
+@media(min-width:950px){
+ .category-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -364,40 +491,73 @@ footer{
 <body>
 
 <header id="mainHeader">
+ <div class="header-top">
+  <div class="brand-small">✦ NEON NEXUS</div>
+  <div class="status">● ARCADE WORLD</div>
+ </div>
+
  <h1>PRIDE ARCADE</h1>
  <p>PLAY • EXPLORE • COMPETE</p>
 </header>
 
 <main>
 
-<!-- HOME PAGE -->
+<!-- HOME -->
 
 <section id="homePage" class="page-section active">
 
- <input
-  class="search"
-  id="search"
-  type="search"
-  placeholder="🔎 Search the game..."
- >
+ <div class="welcome">
+  <div>
+   <h2 id="welcomeText">Welcome, Player!</h2>
+   <p>Your next adventure starts here.</p>
+  </div>
+  <div class="player-chip">✦ PLAYER</div>
+ </div>
 
- <h1 class="page-title">ALL GAMES</h1>
-
- <p class="page-subtitle">
-  DISCOVER • PLAY • ENJOY
- </p>
-
- <div id="gameArea">
-  <div class="empty" id="empty">
-   <h2>🎮 Welcome to PRIDE ARCADE</h2>
-   <p>New games are coming soon!</p>
-   <p>Stay tuned and get ready to play.</p>
+ <div class="feature">
+  <div class="feature-content">
+   <span class="feature-tag">✦ ARCADE SPOTLIGHT</span>
+   <h2>ENTER THE GAME ZONE</h2>
+   <p>Discover exciting games and explore your arcade universe.</p>
+   <div class="feature-button" onclick="openPage('categoriesPage')">
+    EXPLORE GAMES ↗
+   </div>
   </div>
  </div>
 
+ <div class="search-wrap">
+  <span class="search-icon">⌕</span>
+  <input
+   class="search"
+   id="search"
+   type="search"
+   placeholder="Search your favorite games..."
+  >
+ </div>
+
+ <div class="section-heading">
+  <h2>ALL GAMES</h2>
+  <span>DISCOVER MORE ↗</span>
+ </div>
+
+ <div id="gameArea">
+  <div class="empty" id="empty">
+   <div class="empty-icon">🎮</div>
+   <h3>YOUR ARCADE STARTS HERE</h3>
+   <p>New games are coming soon!<br>Stay tuned for exciting adventures.</p>
+  </div>
+ </div>
+
+ <div class="section-heading">
+  <h2>EXPLORE CATEGORIES</h2>
+  <span>15 CATEGORIES</span>
+ </div>
+
+ <div class="category-grid" id="homeCategoryGrid"></div>
+
 </section>
 
-<!-- LEADERBOARD PAGE -->
+<!-- LEADERBOARD -->
 
 <section id="leaderboardPage" class="page-section">
 
@@ -413,7 +573,7 @@ footer{
 
 </section>
 
-<!-- FAVORITES PAGE -->
+<!-- FAVORITES -->
 
 <section id="favoritesPage" class="page-section">
 
@@ -429,34 +589,35 @@ footer{
 
 </section>
 
-<!-- CATEGORIES PAGE -->
+<!-- CATEGORIES -->
 
 <section id="categoriesPage" class="page-section">
 
  <h2 class="section-title">🎮 GAME CATEGORIES</h2>
 
+ <p style="text-align:center;color:#aaa4c5;font-size:12px;margin-bottom:25px">
+  Choose your favorite gaming universe.
+ </p>
+
  <div class="category-grid" id="categoryGrid"></div>
 
 </section>
 
-<!-- PROFILE PAGE -->
+<!-- PROFILE -->
 
 <section id="profilePage" class="page-section">
 
- <h2 class="section-title">👤 MY PROFILE</h2>
+ <h2 class="section-title">👤 PLAYER PROFILE</h2>
 
  <div id="profile">
   <div class="profile-top">
-
    <img id="playerPhoto" alt="Player Photo">
-
    <div>
-    <div class="profile-label">PLAYER NAME</div>
+    <div class="profile-label">ARCADE PLAYER</div>
     <div id="playerName">Loading Player...</div>
     <div id="playerUsername"></div>
     <div id="playerId"></div>
    </div>
-
   </div>
  </div>
 
@@ -470,16 +631,16 @@ footer{
   <div class="big-icon">✨</div>
   <h3>YOUR ARCADE PROFILE</h3>
   <p>Your player information and profile features will be available here.</p>
-  <div class="coming-soon">PROFILE COMING SOON</div>
+  <div class="coming-soon">MORE FEATURES COMING SOON</div>
  </div>
 
 </section>
 
 </main>
 
-<footer id="mainFooter">
+<footer>
  © 2026 PRIDE ARCADE<br>
- Gaming for Everyone
+ GAMING FOR EVERYONE ✦
 </footer>
 
 <!-- BOTTOM NAVIGATION -->
@@ -487,7 +648,7 @@ footer{
 <nav class="bottom-nav">
 
  <button class="nav-item active" data-page="homePage">
-  <span class="nav-icon">🏠</span>
+  <span class="nav-icon">⌂</span>
   <span class="nav-label">Home</span>
  </button>
 
@@ -497,7 +658,7 @@ footer{
  </button>
 
  <button class="nav-item" data-page="favoritesPage">
-  <span class="nav-icon">❤️</span>
+  <span class="nav-icon">♡</span>
   <span class="nav-label">Favorites</span>
  </button>
 
@@ -513,9 +674,11 @@ footer{
 
 </nav>
 
+<div id="toast"></div>
+
 <script>
 
-/* TELEGRAM INITIALIZATION */
+/* TELEGRAM */
 
 const tg=window.Telegram?.WebApp;
 
@@ -524,35 +687,32 @@ if(tg){
  tg.expand();
 }
 
-/* TELEGRAM PLAYER PROFILE */
+/* PLAYER PROFILE */
 
 function loadTelegramPlayer(){
 
  const user=tg?.initDataUnsafe?.user;
-
  const profile=document.getElementById("profile");
  const photo=document.getElementById("playerPhoto");
 
  if(!user){
   document.getElementById("playerName").textContent="Open in Telegram";
-  document.getElementById("playerUsername").textContent="";
-  document.getElementById("playerId").textContent="";
-  photo.style.display="none";
   document.getElementById("profileMessage").style.display="block";
+  photo.style.display="none";
   return;
  }
 
  profile.style.display="block";
  document.getElementById("profileMessage").style.display="none";
 
- document.getElementById("playerName").textContent=
- [user.first_name,user.last_name].filter(Boolean).join(" ")||"Player";
+ const name=[user.first_name,user.last_name].filter(Boolean).join(" ")||"Player";
 
+ document.getElementById("playerName").textContent=name;
+ document.getElementById("welcomeText").textContent="Welcome, "+user.first_name+"!";
  document.getElementById("playerUsername").textContent=
- user.username?"@"+user.username:"Username not available";
+  user.username?"@"+user.username:"Username not available";
 
- document.getElementById("playerId").textContent=
- "Telegram ID: "+user.id;
+ document.getElementById("playerId").textContent="Telegram ID: "+user.id;
 
  if(user.photo_url){
   photo.src=user.photo_url;
@@ -562,56 +722,64 @@ function loadTelegramPlayer(){
  }
 }
 
-/* GAME CATEGORIES */
+/* CATEGORIES */
 
 const categories=[
- {name:"Board Games",icon:"🎲"},
- {name:"Mini Games",icon:"🕹️"},
- {name:"Card Games",icon:"🃏"},
- {name:"Arcade Games",icon:"👾"},
- {name:"Sports Games",icon:"⚽"},
- {name:"Racing Games",icon:"🏎️"},
- {name:"Puzzle Games",icon:"🧩"},
- {name:"Quiz & Trivia",icon:"🧠"},
- {name:"Party Games",icon:"🎉"},
- {name:"Strategy Games",icon:"♟️"},
- {name:"Adventure Games",icon:"🗺️"},
- {name:"Simulation Games",icon:"🏙️"},
- {name:"Casual Games",icon:"🎯"},
- {name:"Multiplayer Games",icon:"👥"},
- {name:".io Games",icon:"🌐"}
+ {name:"Board Games",icon:"🎲",color:"#a879ff"},
+ {name:"Mini Games",icon:"🕹️",color:"#55e5ff"},
+ {name:"Card Games",icon:"🃏",color:"#ff65c8"},
+ {name:"Arcade Games",icon:"👾",color:"#ffbd55"},
+ {name:"Sports Games",icon:"⚽",color:"#58e6a6"},
+ {name:"Racing Games",icon:"🏎️",color:"#ff657c"},
+ {name:"Puzzle Games",icon:"🧩",color:"#a879ff"},
+ {name:"Quiz & Trivia",icon:"🧠",color:"#55e5ff"},
+ {name:"Party Games",icon:"🎉",color:"#ff65c8"},
+ {name:"Strategy Games",icon:"♟️",color:"#ffbd55"},
+ {name:"Adventure Games",icon:"🗺️",color:"#58e6a6"},
+ {name:"Simulation Games",icon:"🏙️",color:"#a879ff"},
+ {name:"Casual Games",icon:"🎯",color:"#55e5ff"},
+ {name:"Multiplayer Games",icon:"👥",color:"#ff65c8"},
+ {name:".io Games",icon:"🌐",color:"#58e6a6"}
 ];
 
 /* RENDER CATEGORIES */
 
-function renderCategoryGrid(){
+function createCategoryCard(category){
+
+ const card=document.createElement("div");
+ card.className="category-card";
+ card.style.setProperty("--glow",category.color);
+
+ const icon=document.createElement("div");
+ icon.className="category-icon";
+ icon.textContent=category.icon;
+
+ const name=document.createElement("div");
+ name.className="category-name";
+ name.textContent=category.name;
+
+ card.append(icon,name);
+
+ card.addEventListener("click",()=>{
+  showToast(category.name+" selected — Games coming soon!");
+ });
+
+ return card;
+}
+
+function renderCategories(){
 
  const grid=document.getElementById("categoryGrid");
-
- grid.innerHTML="";
+ const homeGrid=document.getElementById("homeCategoryGrid");
 
  categories.forEach(category=>{
-
-  const card=document.createElement("div");
-
-  card.className="category-card";
-
-  card.innerHTML=`
-   <div class="category-icon">${category.icon}</div>
-   <div class="category-name">${category.name}</div>
-  `;
-
-  card.onclick=()=>{
-   alert(category.name+" selected. Games will be added soon!");
-  };
-
-  grid.appendChild(card);
-
+  grid.appendChild(createCategoryCard(category));
+  homeGrid.appendChild(createCategoryCard(category));
  });
 
 }
 
-/* BOTTOM NAVIGATION */
+/* NAVIGATION */
 
 const navItems=document.querySelectorAll(".nav-item");
 
@@ -621,29 +789,21 @@ function openPage(pageId){
   page.classList.remove("active");
  });
 
- document.getElementById(pageId).classList.add("active");
+ const target=document.getElementById(pageId);
+
+ if(target) target.classList.add("active");
 
  navItems.forEach(button=>{
-  button.classList.toggle(
-   "active",
-   button.dataset.page===pageId
-  );
+  button.classList.toggle("active",button.dataset.page===pageId);
  });
 
  window.scrollTo({top:0,behavior:"smooth"});
-
 }
 
-/* NAVIGATION EVENTS */
-
 navItems.forEach(button=>{
-
  button.addEventListener("click",()=>{
-
   openPage(button.dataset.page);
-
  });
-
 });
 
 /* SEARCH */
@@ -651,30 +811,48 @@ navItems.forEach(button=>{
 document.getElementById("search").addEventListener("input",function(){
 
  const value=this.value.trim();
+ const empty=document.getElementById("empty");
+
+ if(!empty)return;
 
  if(value){
-
-  document.getElementById("empty").innerHTML=`
-   <h2>🔎 Searching Games</h2>
-   <p>No games have been added yet.</p>
-   <p>New games will appear here soon!</p>
+  empty.innerHTML=`
+   <div class="empty-icon">🔎</div>
+   <h3>NO GAMES FOUND</h3>
+   <p>No games have been added yet.<br>Games will appear here when available.</p>
   `;
-
  }else{
-
-  document.getElementById("empty").innerHTML=`
-   <h2>🎮 Welcome to PRIDE ARCADE</h2>
-   <p>New games are coming soon!</p>
-   <p>Stay tuned and get ready to play.</p>
+  empty.innerHTML=`
+   <div class="empty-icon">🎮</div>
+   <h3>YOUR ARCADE STARTS HERE</h3>
+   <p>New games are coming soon!<br>Stay tuned for exciting adventures.</p>
   `;
-
  }
 
 });
 
-/* START APPLICATION */
+/* TOAST MESSAGE */
 
-renderCategoryGrid();
+let toastTimer;
+
+function showToast(message){
+
+ const toast=document.getElementById("toast");
+
+ toast.textContent=message;
+ toast.style.display="block";
+
+ clearTimeout(toastTimer);
+
+ toastTimer=setTimeout(()=>{
+  toast.style.display="none";
+ },2300);
+
+}
+
+/* START */
+
+renderCategories();
 loadTelegramPlayer();
 
 </script>
