@@ -137,9 +137,7 @@ main{
  margin:20px auto;
 }
 
-.empty h2{
- margin-top:0;
-}
+.empty h2{margin-top:0}
 
 /* PAGE SECTIONS */
 
@@ -149,9 +147,7 @@ main{
  padding:15px 5px;
 }
 
-.page-section.active{
- display:block;
-}
+.page-section.active{display:block}
 
 .section-title{
  text-align:center;
@@ -160,6 +156,7 @@ main{
  margin:20px 0 25px;
  background:linear-gradient(90deg,#ff8bd5,#b68bff,#66c9ff);
  -webkit-background-clip:text;
+ background-clip:text;
  color:transparent;
 }
 
@@ -194,9 +191,7 @@ main{
  background:#ffffff35;
 }
 
-.category-icon{
- font-size:27px;
-}
+.category-icon{font-size:27px}
 
 .category-name{
  font-size:14px;
@@ -214,6 +209,7 @@ main{
  border:1px solid #ffffff55;
  border-radius:18px;
  background:linear-gradient(145deg,#ffffff25,#100b22dd);
+ box-shadow:0 8px 25px #0004;
 }
 
 .profile-top{
@@ -223,11 +219,11 @@ main{
 }
 
 #playerPhoto{
- width:65px;
- height:65px;
+ width:75px;
+ height:75px;
  border-radius:50%;
  object-fit:cover;
- border:2px solid #ff8be5;
+ border:3px solid #ff8be5;
  background:#333;
 }
 
@@ -255,22 +251,43 @@ main{
  overflow-wrap:anywhere;
 }
 
-/* PLACEHOLDER */
+/* PLACEHOLDER PAGES */
 
 .placeholder{
  text-align:center;
  max-width:600px;
  margin:25px auto;
  padding:35px 15px;
- background:#ffffff0d;
- border:1px dashed #ffffff40;
- border-radius:16px;
+ background:linear-gradient(145deg,#ffffff18,#100b22aa);
+ border:1px solid #ffffff35;
+ border-radius:18px;
  color:#e1d5f4;
+ box-shadow:0 8px 25px #0004;
 }
 
 .placeholder .big-icon{
- font-size:45px;
+ font-size:48px;
  margin-bottom:12px;
+}
+
+.placeholder h3{
+ color:white;
+ font-size:21px;
+ letter-spacing:1px;
+ margin:12px 0;
+}
+
+.coming-soon{
+ display:inline-block;
+ margin-top:12px;
+ padding:10px 20px;
+ border-radius:30px;
+ background:linear-gradient(90deg,#ff477e,#994eff,#438bff);
+ color:white;
+ font-weight:900;
+ font-size:12px;
+ letter-spacing:2px;
+ box-shadow:0 4px 15px #0005;
 }
 
 /* BOTTOM NAVIGATION */
@@ -282,7 +299,7 @@ main{
  width:100%;
  z-index:1000;
  display:grid;
- grid-template-columns:repeat(4,1fr);
+ grid-template-columns:repeat(5,1fr);
  gap:0;
  padding:9px 4px calc(9px + env(safe-area-inset-bottom));
  background:rgba(15,9,33,.96);
@@ -384,12 +401,14 @@ footer{
 
 <section id="leaderboardPage" class="page-section">
 
- <h2 class="section-title">🏆 Leaderboard</h2>
+ <h2 class="section-title">🏆 LEADERBOARD</h2>
 
  <div class="placeholder">
   <div class="big-icon">🏆</div>
-  <h3>Leaderboard Coming Soon</h3>
-  <p>Top players and their scores will appear here.</p>
+  <h3>THE HALL OF FAME</h3>
+  <p>The ultimate destination for PRIDE ARCADE champions.</p>
+  <p>Top players, rankings and scores will appear here.</p>
+  <div class="coming-soon">LEADERBOARD COMING SOON</div>
  </div>
 
 </section>
@@ -398,12 +417,14 @@ footer{
 
 <section id="favoritesPage" class="page-section">
 
- <h2 class="section-title">❤️ Favorite Games</h2>
+ <h2 class="section-title">❤️ MY FAVORITES</h2>
 
  <div class="placeholder">
-  <div class="big-icon">❤️</div>
-  <h3>Your Favorite Games</h3>
-  <p>Your saved games will appear here.</p>
+  <div class="big-icon">💖</div>
+  <h3>YOUR FAVORITE GAMES</h3>
+  <p>Your favorite games will be collected and displayed here.</p>
+  <p>Save your favorite games and find them easily in one place.</p>
+  <div class="coming-soon">FAVORITES COMING SOON</div>
  </div>
 
 </section>
@@ -412,7 +433,7 @@ footer{
 
 <section id="categoriesPage" class="page-section">
 
- <h2 class="section-title">🎮 Categories</h2>
+ <h2 class="section-title">🎮 GAME CATEGORIES</h2>
 
  <div class="category-grid" id="categoryGrid"></div>
 
@@ -422,7 +443,7 @@ footer{
 
 <section id="profilePage" class="page-section">
 
- <h2 class="section-title">👤 My Profile</h2>
+ <h2 class="section-title">👤 MY PROFILE</h2>
 
  <div id="profile">
   <div class="profile-top">
@@ -441,8 +462,15 @@ footer{
 
  <div id="profileMessage" class="placeholder">
   <div class="big-icon">👤</div>
-  <h3>Player Profile</h3>
+  <h3>PLAYER PROFILE</h3>
   <p>Open PRIDE ARCADE through Telegram to see your player profile.</p>
+ </div>
+
+ <div class="placeholder">
+  <div class="big-icon">✨</div>
+  <h3>YOUR ARCADE PROFILE</h3>
+  <p>Your player information and profile features will be available here.</p>
+  <div class="coming-soon">PROFILE COMING SOON</div>
  </div>
 
 </section>
@@ -457,6 +485,11 @@ footer{
 <!-- BOTTOM NAVIGATION -->
 
 <nav class="bottom-nav">
+
+ <button class="nav-item active" data-page="homePage">
+  <span class="nav-icon">🏠</span>
+  <span class="nav-label">Home</span>
+ </button>
 
  <button class="nav-item" data-page="leaderboardPage">
   <span class="nav-icon">🏆</span>
