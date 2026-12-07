@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100b22">
 <title>PRIDE ARCADE</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
@@ -22,6 +23,8 @@ body{
  radial-gradient(ellipse at 50% 50%,#a13dff33,transparent 55%),
  linear-gradient(135deg,#100b22,#18243c,#25102f,#102b36);
  background-attachment:fixed;
+ min-height:100vh;
+ padding-bottom:95px;
 }
 
 header{
@@ -65,12 +68,149 @@ header p{
  text-shadow:0 2px 8px black;
 }
 
+/* MAIN CONTENT */
+
+main{
+ width:100%;
+ max-width:1100px;
+ margin:auto;
+ padding:15px 14px 30px;
+}
+
+/* SEARCH */
+
+.search{
+ display:block;
+ width:100%;
+ max-width:600px;
+ margin:18px auto 32px;
+ padding:15px 19px;
+ border:2px solid #ff8be5;
+ border-radius:30px;
+ font-size:16px;
+ background:#17132de8;
+ color:white;
+ outline:none;
+ box-shadow:0 5px 20px #0004;
+}
+
+.search::placeholder{color:#d6c8e9}
+
+/* ALL GAMES TITLE */
+
+.page-title{
+ text-align:center;
+ font-size:clamp(29px,7vw,43px);
+ font-weight:1000;
+ letter-spacing:3px;
+ margin:25px 0 12px;
+ background:linear-gradient(90deg,#ff477e,#ffbd43,#54e6c1,#66b5ff,#d18aff);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ filter:drop-shadow(0 3px 12px #000);
+}
+
+.page-subtitle{
+ text-align:center;
+ color:#e1d5f4;
+ font-size:13px;
+ letter-spacing:1.5px;
+ margin-bottom:28px;
+}
+
+/* GAME AREA */
+
+#gameArea{
+ min-height:230px;
+ padding:15px 5px;
+}
+
+.empty{
+ text-align:center;
+ padding:45px 15px;
+ color:#ded1f3;
+ border:1px dashed #ffffff40;
+ border-radius:16px;
+ background:#ffffff0d;
+ max-width:600px;
+ margin:20px auto;
+}
+
+.empty h2{
+ margin-top:0;
+}
+
+/* PAGE SECTIONS */
+
+.page-section{
+ display:none;
+ min-height:350px;
+ padding:15px 5px;
+}
+
+.page-section.active{
+ display:block;
+}
+
+.section-title{
+ text-align:center;
+ font-size:27px;
+ font-weight:900;
+ margin:20px 0 25px;
+ background:linear-gradient(90deg,#ff8bd5,#b68bff,#66c9ff);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+/* CATEGORY GRID */
+
+.category-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+ max-width:700px;
+ margin:auto;
+}
+
+.category-card{
+ background:linear-gradient(145deg,#ffffff24,#17132de8);
+ border:1px solid #ffffff35;
+ border-radius:16px;
+ padding:20px 10px;
+ text-align:center;
+ cursor:pointer;
+ transition:.2s;
+ min-height:105px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+}
+
+.category-card:active{
+ transform:scale(.96);
+ background:#ffffff35;
+}
+
+.category-icon{
+ font-size:27px;
+}
+
+.category-name{
+ font-size:14px;
+ font-weight:bold;
+}
+
+/* TELEGRAM PROFILE */
+
 #profile{
  display:none;
- width:92%;
+ width:100%;
  max-width:600px;
  margin:18px auto;
- padding:15px;
+ padding:20px;
  border:1px solid #ffffff55;
  border-radius:18px;
  background:linear-gradient(145deg,#ffffff25,#100b22dd);
@@ -115,73 +255,75 @@ header p{
  overflow-wrap:anywhere;
 }
 
-.search{
- display:block;
- width:92%;
- max-width:600px;
- margin:20px auto;
- padding:15px;
- border:2px solid #ff8be5;
- border-radius:30px;
- font-size:16px;
- background:#17132de8;
- color:white;
- outline:none;
-}
+/* PLACEHOLDER */
 
-.search::placeholder{color:#d6c8e9}
-
-nav{
- display:flex;
- gap:9px;
- overflow-x:auto;
- padding:12px;
- scrollbar-width:thin;
-}
-
-button{
- background:linear-gradient(110deg,#ff477e,#994eff,#287dff);
- color:white;
- border:0;
- border-radius:12px;
- padding:11px;
- font-weight:bold;
- cursor:pointer;
-}
-
-nav button{
- white-space:nowrap;
- flex-shrink:0;
- border:1px solid #ffffff55;
- background:#ffffff20;
-}
-
-nav button.active,
-nav button:hover{
- background:linear-gradient(90deg,#ff477e,#ff9d35,#8c50ff,#268dff);
- border:1px solid white;
-}
-
-h2{
- color:#fff;
- padding:5px 14px;
- text-shadow:0 2px 8px #000;
-}
-
-#gameArea{
- min-height:230px;
- padding:20px 12px;
-}
-
-.empty{
+.placeholder{
  text-align:center;
- padding:45px 15px;
- color:#ded1f3;
+ max-width:600px;
+ margin:25px auto;
+ padding:35px 15px;
+ background:#ffffff0d;
  border:1px dashed #ffffff40;
  border-radius:16px;
- background:#ffffff0d;
- max-width:600px;
- margin:20px auto;
+ color:#e1d5f4;
+}
+
+.placeholder .big-icon{
+ font-size:45px;
+ margin-bottom:12px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ z-index:1000;
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:0;
+ padding:9px 4px calc(9px + env(safe-area-inset-bottom));
+ background:rgba(15,9,33,.96);
+ border-top:1px solid #ffffff35;
+ backdrop-filter:blur(18px);
+ box-shadow:0 -5px 25px #0007;
+}
+
+.nav-item{
+ background:transparent;
+ border:0;
+ color:#bcb1d3;
+ border-radius:12px;
+ padding:7px 2px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ cursor:pointer;
+ min-width:0;
+}
+
+.nav-item .nav-icon{
+ font-size:21px;
+ line-height:1.2;
+}
+
+.nav-item .nav-label{
+ font-size:10px;
+ font-weight:bold;
+ white-space:nowrap;
+}
+
+.nav-item.active{
+ color:#ff91d4;
+ background:linear-gradient(135deg,#ff477e22,#994eff33);
+}
+
+.nav-item.active .nav-icon{
+ filter:drop-shadow(0 0 7px #ff73d8);
 }
 
 footer{
@@ -193,6 +335,12 @@ footer{
  color:#eee;
  line-height:1.8;
 }
+
+@media(min-width:600px){
+ .category-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+}
 </style>
 </head>
 
@@ -203,44 +351,134 @@ footer{
  <p>PLAY • EXPLORE • COMPETE</p>
 </header>
 
-<!-- TELEGRAM PLAYER PROFILE -->
-<div id="profile">
- <div class="profile-top">
-  <img id="playerPhoto" alt="Player Photo">
-  <div>
-   <div class="profile-label">PLAYER NAME</div>
-   <div id="playerName">Loading Player...</div>
-   <div id="playerUsername"></div>
-   <div id="playerId"></div>
+<main>
+
+<!-- HOME PAGE -->
+
+<section id="homePage" class="page-section active">
+
+ <input
+  class="search"
+  id="search"
+  type="search"
+  placeholder="🔎 Search the game..."
+ >
+
+ <h1 class="page-title">ALL GAMES</h1>
+
+ <p class="page-subtitle">
+  DISCOVER • PLAY • ENJOY
+ </p>
+
+ <div id="gameArea">
+  <div class="empty" id="empty">
+   <h2>🎮 Welcome to PRIDE ARCADE</h2>
+   <p>New games are coming soon!</p>
+   <p>Stay tuned and get ready to play.</p>
   </div>
  </div>
-</div>
 
-<!-- SEARCH -->
-<input
- class="search"
- id="search"
- placeholder="🔎 Search games..."
->
+</section>
 
-<!-- GAME CATEGORIES -->
-<nav id="categories"></nav>
+<!-- LEADERBOARD PAGE -->
 
-<h2 id="heading">🔥 All Games</h2>
+<section id="leaderboardPage" class="page-section">
 
-<!-- EMPTY GAME AREA -->
-<div id="gameArea">
- <div class="empty" id="empty">
-  <h2>🎮 Welcome to PRIDE ARCADE</h2>
-  <p>New games are coming soon!</p>
-  <p>Stay tuned and get ready to play.</p>
+ <h2 class="section-title">🏆 Leaderboard</h2>
+
+ <div class="placeholder">
+  <div class="big-icon">🏆</div>
+  <h3>Leaderboard Coming Soon</h3>
+  <p>Top players and their scores will appear here.</p>
  </div>
-</div>
+
+</section>
+
+<!-- FAVORITES PAGE -->
+
+<section id="favoritesPage" class="page-section">
+
+ <h2 class="section-title">❤️ Favorite Games</h2>
+
+ <div class="placeholder">
+  <div class="big-icon">❤️</div>
+  <h3>Your Favorite Games</h3>
+  <p>Your saved games will appear here.</p>
+ </div>
+
+</section>
+
+<!-- CATEGORIES PAGE -->
+
+<section id="categoriesPage" class="page-section">
+
+ <h2 class="section-title">🎮 Categories</h2>
+
+ <div class="category-grid" id="categoryGrid"></div>
+
+</section>
+
+<!-- PROFILE PAGE -->
+
+<section id="profilePage" class="page-section">
+
+ <h2 class="section-title">👤 My Profile</h2>
+
+ <div id="profile">
+  <div class="profile-top">
+
+   <img id="playerPhoto" alt="Player Photo">
+
+   <div>
+    <div class="profile-label">PLAYER NAME</div>
+    <div id="playerName">Loading Player...</div>
+    <div id="playerUsername"></div>
+    <div id="playerId"></div>
+   </div>
+
+  </div>
+ </div>
+
+ <div id="profileMessage" class="placeholder">
+  <div class="big-icon">👤</div>
+  <h3>Player Profile</h3>
+  <p>Open PRIDE ARCADE through Telegram to see your player profile.</p>
+ </div>
+
+</section>
+
+</main>
 
 <footer id="mainFooter">
  © 2026 PRIDE ARCADE<br>
  Gaming for Everyone
 </footer>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+ <button class="nav-item" data-page="leaderboardPage">
+  <span class="nav-icon">🏆</span>
+  <span class="nav-label">Leaderboard</span>
+ </button>
+
+ <button class="nav-item" data-page="favoritesPage">
+  <span class="nav-icon">❤️</span>
+  <span class="nav-label">Favorites</span>
+ </button>
+
+ <button class="nav-item" data-page="categoriesPage">
+  <span class="nav-icon">🎮</span>
+  <span class="nav-label">Categories</span>
+ </button>
+
+ <button class="nav-item" data-page="profilePage">
+  <span class="nav-icon">👤</span>
+  <span class="nav-label">Profile</span>
+ </button>
+
+</nav>
 
 <script>
 
@@ -262,15 +500,17 @@ function loadTelegramPlayer(){
  const profile=document.getElementById("profile");
  const photo=document.getElementById("playerPhoto");
 
- profile.style.display="block";
-
  if(!user){
   document.getElementById("playerName").textContent="Open in Telegram";
   document.getElementById("playerUsername").textContent="";
   document.getElementById("playerId").textContent="";
   photo.style.display="none";
+  document.getElementById("profileMessage").style.display="block";
   return;
  }
+
+ profile.style.display="block";
+ document.getElementById("profileMessage").style.display="none";
 
  document.getElementById("playerName").textContent=
  [user.first_name,user.last_name].filter(Boolean).join(" ")||"Player";
@@ -292,57 +532,86 @@ function loadTelegramPlayer(){
 /* GAME CATEGORIES */
 
 const categories=[
- "All Games",
- "Board Games",
- "Card Games",
- "Arcade",
- "Sports",
- "Racing",
- "Puzzle",
- "Quiz & Trivia",
- "Party Games",
- "Strategy",
- "Adventure",
- "Simulation",
- "Casual & Challenge"
+ {name:"Board Games",icon:"🎲"},
+ {name:"Mini Games",icon:"🕹️"},
+ {name:"Card Games",icon:"🃏"},
+ {name:"Arcade Games",icon:"👾"},
+ {name:"Sports Games",icon:"⚽"},
+ {name:"Racing Games",icon:"🏎️"},
+ {name:"Puzzle Games",icon:"🧩"},
+ {name:"Quiz & Trivia",icon:"🧠"},
+ {name:"Party Games",icon:"🎉"},
+ {name:"Strategy Games",icon:"♟️"},
+ {name:"Adventure Games",icon:"🗺️"},
+ {name:"Simulation Games",icon:"🏙️"},
+ {name:"Casual Games",icon:"🎯"},
+ {name:"Multiplayer Games",icon:"👥"},
+ {name:".io Games",icon:"🌐"}
 ];
 
-let active="All Games";
+/* RENDER CATEGORIES */
 
-/* CATEGORY NAVIGATION */
+function renderCategoryGrid(){
 
-const nav=document.getElementById("categories");
+ const grid=document.getElementById("categoryGrid");
 
-function renderCategories(){
+ grid.innerHTML="";
 
- nav.innerHTML="";
+ categories.forEach(category=>{
 
- categories.forEach(c=>{
+  const card=document.createElement("div");
 
-  const b=document.createElement("button");
+  card.className="category-card";
 
-  b.textContent=c;
-  b.className=active===c?"active":"";
+  card.innerHTML=`
+   <div class="category-icon">${category.icon}</div>
+   <div class="category-name">${category.name}</div>
+  `;
 
-  b.onclick=()=>{
-   active=c;
-   renderCategories();
-   updateHeading();
+  card.onclick=()=>{
+   alert(category.name+" selected. Games will be added soon!");
   };
 
-  nav.appendChild(b);
+  grid.appendChild(card);
 
  });
-}
-
-/* HEADING */
-
-function updateHeading(){
-
- document.getElementById("heading").textContent=
- active==="All Games"?"🔥 All Games":"🎮 "+active;
 
 }
+
+/* BOTTOM NAVIGATION */
+
+const navItems=document.querySelectorAll(".nav-item");
+
+function openPage(pageId){
+
+ document.querySelectorAll(".page-section").forEach(page=>{
+  page.classList.remove("active");
+ });
+
+ document.getElementById(pageId).classList.add("active");
+
+ navItems.forEach(button=>{
+  button.classList.toggle(
+   "active",
+   button.dataset.page===pageId
+  );
+ });
+
+ window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+/* NAVIGATION EVENTS */
+
+navItems.forEach(button=>{
+
+ button.addEventListener("click",()=>{
+
+  openPage(button.dataset.page);
+
+ });
+
+});
 
 /* SEARCH */
 
@@ -351,19 +620,28 @@ document.getElementById("search").addEventListener("input",function(){
  const value=this.value.trim();
 
  if(value){
-  document.getElementById("empty").innerHTML=
-  "<h2>🔎 Searching Games</h2><p>New games will appear here as they are added.</p>";
+
+  document.getElementById("empty").innerHTML=`
+   <h2>🔎 Searching Games</h2>
+   <p>No games have been added yet.</p>
+   <p>New games will appear here soon!</p>
+  `;
+
  }else{
-  document.getElementById("empty").innerHTML=
-  "<h2>🎮 Welcome to PRIDE ARCADE</h2><p>New games are coming soon!</p><p>Stay tuned and get ready to play.</p>";
+
+  document.getElementById("empty").innerHTML=`
+   <h2>🎮 Welcome to PRIDE ARCADE</h2>
+   <p>New games are coming soon!</p>
+   <p>Stay tuned and get ready to play.</p>
+  `;
+
  }
 
 });
 
 /* START APPLICATION */
 
-renderCategories();
-updateHeading();
+renderCategoryGrid();
 loadTelegramPlayer();
 
 </script>
