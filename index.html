@@ -3,83 +3,204 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PRIDE ARCADE</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;color:white;font-family:Arial,sans-serif;background:radial-gradient(ellipse at 5% 15%,#ff315b55,transparent 38%),radial-gradient(ellipse at 95% 15%,#ffb52e55,transparent 38%),radial-gradient(ellipse at 15% 80%,#21d68b55,transparent 38%),radial-gradient(ellipse at 90% 85%,#368bff66,transparent 38%),radial-gradient(ellipse at 50% 50%,#a13dff33,transparent 55%),linear-gradient(135deg,#100b22,#18243c,#25102f,#102b36);background-attachment:fixed}
 
-header{text-align:center;min-height:400px;padding:85px 12px 55px;background:linear-gradient(to bottom,rgba(8,5,20,.08),rgba(8,5,20,.35),rgba(8,5,20,.82)),url('phoenix-new.png');background-size:cover;background-position:center 38%;background-repeat:no-repeat;border-bottom:4px solid transparent;border-image:linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,violet) 1}
-
-@media(max-width:600px){
-header{min-height:320px;padding:75px 12px 40px;background-position:center center}
+body{
+ margin:0;
+ color:white;
+ font-family:Arial,sans-serif;
+ background:
+ radial-gradient(ellipse at 5% 15%,#ff315b55,transparent 38%),
+ radial-gradient(ellipse at 95% 15%,#ffb52e55,transparent 38%),
+ radial-gradient(ellipse at 15% 80%,#21d68b55,transparent 38%),
+ radial-gradient(ellipse at 90% 85%,#368bff66,transparent 38%),
+ radial-gradient(ellipse at 50% 50%,#a13dff33,transparent 55%),
+ linear-gradient(135deg,#100b22,#18243c,#25102f,#102b36);
+ background-attachment:fixed;
 }
 
-header h1{font-size:clamp(32px,7vw,60px);font-weight:900;letter-spacing:3px;margin:8px;background:linear-gradient(90deg,#ff315b,#ff9e28,#ffe34b,#42ed91,#38caff,#a77aff,#ff65d5);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 9px #000)}
-header p{color:white;font-weight:bold;letter-spacing:3px;text-shadow:0 2px 8px black}
+header{
+ text-align:center;
+ min-height:400px;
+ padding:85px 12px 55px;
+ background:
+ linear-gradient(to bottom,rgba(8,5,20,.08),rgba(8,5,20,.35),rgba(8,5,20,.82)),
+ url('phoenix-new.png');
+ background-size:cover;
+ background-position:center 38%;
+ background-repeat:no-repeat;
+ border-bottom:4px solid transparent;
+ border-image:linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,violet) 1;
+}
 
-.search{display:block;width:92%;max-width:600px;margin:20px auto;padding:15px;border:2px solid #ff8be5;border-radius:30px;font-size:16px;background:#17132de8;color:white;outline:none}
+@media(max-width:600px){
+ header{
+  min-height:320px;
+  padding:75px 12px 40px;
+  background-position:center center;
+ }
+}
+
+header h1{
+ font-size:clamp(32px,7vw,60px);
+ font-weight:900;
+ letter-spacing:3px;
+ margin:8px;
+ background:linear-gradient(90deg,#ff315b,#ff9e28,#ffe34b,#42ed91,#38caff,#a77aff,#ff65d5);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ filter:drop-shadow(0 3px 9px #000);
+}
+
+header p{
+ color:white;
+ font-weight:bold;
+ letter-spacing:3px;
+ text-shadow:0 2px 8px black;
+}
+
+#profile{
+ display:none;
+ width:92%;
+ max-width:600px;
+ margin:18px auto;
+ padding:15px;
+ border:1px solid #ffffff55;
+ border-radius:18px;
+ background:linear-gradient(145deg,#ffffff25,#100b22dd);
+}
+
+.profile-top{
+ display:flex;
+ align-items:center;
+ gap:13px;
+}
+
+#playerPhoto{
+ width:65px;
+ height:65px;
+ border-radius:50%;
+ object-fit:cover;
+ border:2px solid #ff8be5;
+ background:#333;
+}
+
+.profile-label{
+ font-size:10px;
+ color:#ffb9e8;
+ margin-bottom:3px;
+}
+
+#playerName{
+ font-size:18px;
+ font-weight:bold;
+}
+
+#playerUsername{
+ font-size:13px;
+ color:#ddd;
+ margin-top:5px;
+}
+
+#playerId{
+ font-size:11px;
+ color:#bbb;
+ margin-top:5px;
+ overflow-wrap:anywhere;
+}
+
+.search{
+ display:block;
+ width:92%;
+ max-width:600px;
+ margin:20px auto;
+ padding:15px;
+ border:2px solid #ff8be5;
+ border-radius:30px;
+ font-size:16px;
+ background:#17132de8;
+ color:white;
+ outline:none;
+}
+
 .search::placeholder{color:#d6c8e9}
 
-nav{display:flex;gap:9px;overflow-x:auto;padding:12px;scrollbar-width:thin}
+nav{
+ display:flex;
+ gap:9px;
+ overflow-x:auto;
+ padding:12px;
+ scrollbar-width:thin;
+}
 
-button{background:linear-gradient(110deg,#ff477e,#994eff,#287dff);color:white;border:0;border-radius:12px;padding:11px;font-weight:bold;cursor:pointer}
+button{
+ background:linear-gradient(110deg,#ff477e,#994eff,#287dff);
+ color:white;
+ border:0;
+ border-radius:12px;
+ padding:11px;
+ font-weight:bold;
+ cursor:pointer;
+}
 
-nav button{white-space:nowrap;flex-shrink:0;border:1px solid #ffffff55;background:#ffffff20}
-nav button.active,nav button:hover{background:linear-gradient(90deg,#ff477e,#ff9d35,#8c50ff,#268dff);border:1px solid white}
+nav button{
+ white-space:nowrap;
+ flex-shrink:0;
+ border:1px solid #ffffff55;
+ background:#ffffff20;
+}
 
-h2{color:#fff;padding:5px 14px;text-shadow:0 2px 8px #000}
+nav button.active,
+nav button:hover{
+ background:linear-gradient(90deg,#ff477e,#ff9d35,#8c50ff,#268dff);
+ border:1px solid white;
+}
 
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:12px}
+h2{
+ color:#fff;
+ padding:5px 14px;
+ text-shadow:0 2px 8px #000;
+}
 
-.game{background:linear-gradient(145deg,#ffffff26,#111127dd);border:1px solid #ffffff40;border-radius:16px;padding:16px 12px;text-align:center;box-shadow:0 5px 18px #0005;transition:transform .2s,border-color .2s}
-.game:hover{transform:translateY(-4px);border-color:#ff8be5}
-.game .emoji{font-size:38px;margin-bottom:8px}
-.game h3{font-size:15px;min-height:35px;margin:7px 0;color:white}
-.game p{font-size:12px;color:#ded1f3}
-.game button{width:100%;margin-top:6px;padding:10px}
-.game .fav{background:linear-gradient(90deg,#6e376d,#49305f);border:1px solid #ffffff35}
+#gameArea{
+ min-height:230px;
+ padding:20px 12px;
+}
 
-.empty{display:none;text-align:center;padding:35px 15px;color:white}
+.empty{
+ text-align:center;
+ padding:45px 15px;
+ color:#ded1f3;
+ border:1px dashed #ffffff40;
+ border-radius:16px;
+ background:#ffffff0d;
+ max-width:600px;
+ margin:20px auto;
+}
 
-footer{text-align:center;padding:25px;margin-top:20px;background:#10091dcc;border-top:2px solid #ffffff35;color:#eee;line-height:1.8}
-
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:950px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-
-#profile{display:none;width:92%;max-width:600px;margin:18px auto;padding:15px;border:1px solid #ffffff55;border-radius:18px;background:linear-gradient(145deg,#ffffff25,#100b22dd)}
-
-.profile-top{display:flex;align-items:center;gap:13px}
-
-#playerPhoto{width:65px;height:65px;border-radius:50%;object-fit:cover;border:2px solid #ff8be5;background:#333}
-
-#playerName{font-size:18px;font-weight:bold}
-#playerUsername{font-size:13px;color:#ddd;margin-top:5px}
-#playerId{font-size:11px;color:#bbb;margin-top:5px;overflow-wrap:anywhere}
-
-.profile-label{font-size:10px;color:#ffb9e8;margin-bottom:3px}
-
-#unoScreen{display:none;min-height:75vh;padding:25px 15px;text-align:center}
-
-.uno-box{max-width:500px;margin:25px auto;padding:25px 18px;border:1px solid #ffffff45;border-radius:22px;background:linear-gradient(145deg,#ffffff24,#100b22dd);box-shadow:0 8px 30px #0007}
-
-.uno-logo{font-size:clamp(28px,8vw,42px);font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#ff315b,#ffb52e,#ffe34b,#42ed91,#38caff,#a77aff);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-.uno-cards{font-size:55px;margin:25px 0}
-
-.uno-menu-button{display:block;width:100%;max-width:300px;margin:13px auto;padding:15px;font-size:15px}
-
-.uno-back{background:#ffffff20;border:1px solid #ffffff55}
+footer{
+ text-align:center;
+ padding:25px;
+ margin-top:20px;
+ background:#10091dcc;
+ border-top:2px solid #ffffff35;
+ color:#eee;
+ line-height:1.8;
+}
 </style>
 </head>
 
 <body>
 
 <header id="mainHeader">
-<h1 class="logo">PRIDE ARCADE</h1>
-<p>PLAY • EXPLORE • COMPETE</p>
+ <h1>PRIDE ARCADE</h1>
+ <p>PLAY • EXPLORE • COMPETE</p>
 </header>
 
 <!-- TELEGRAM PLAYER PROFILE -->
@@ -95,38 +216,36 @@ footer{text-align:center;padding:25px;margin-top:20px;background:#10091dcc;borde
  </div>
 </div>
 
-<input class="search" id="search" placeholder="🔎 Search games..." oninput="render()">
+<!-- SEARCH -->
+<input
+ class="search"
+ id="search"
+ placeholder="🔎 Search games..."
+>
 
+<!-- GAME CATEGORIES -->
 <nav id="categories"></nav>
 
 <h2 id="heading">🔥 All Games</h2>
 
-<div class="grid" id="games"></div>
-
-<div class="empty" id="empty">No games found!</div>
-
-<!-- UNO SCREEN -->
-<div id="unoScreen">
- <div class="uno-box">
-  <div class="uno-logo">UNO</div>
-  <p>PLAY • CONNECT • COMPETE</p>
-  <div class="uno-cards">🟥 🟦 🟩 🟨</div>
-  <h2>Ready to Play?</h2>
-  <button class="uno-menu-button" onclick="startUno()">▶ PLAY NOW</button>
-  <button class="uno-menu-button" onclick="showRooms()">CREATE ROOM</button>
-  <button class="uno-menu-button" onclick="showRooms()">JOIN ROOM</button>
-  <button class="uno-menu-button uno-back" onclick="closeUno()">← BACK TO ARCADE</button>
+<!-- EMPTY GAME AREA -->
+<div id="gameArea">
+ <div class="empty" id="empty">
+  <h2>🎮 Welcome to PRIDE ARCADE</h2>
+  <p>New games are coming soon!</p>
+  <p>Stay tuned and get ready to play.</p>
  </div>
 </div>
 
 <footer id="mainFooter">
-© 2026 PRIDE ARCADE<br>
-Gaming for Everyone
+ © 2026 PRIDE ARCADE<br>
+ Gaming for Everyone
 </footer>
 
 <script>
 
 /* TELEGRAM INITIALIZATION */
+
 const tg=window.Telegram?.WebApp;
 
 if(tg){
@@ -134,7 +253,8 @@ if(tg){
  tg.expand();
 }
 
-/* TELEGRAM PROFILE */
+/* TELEGRAM PLAYER PROFILE */
+
 function loadTelegramPlayer(){
 
  const user=tg?.initDataUnsafe?.user;
@@ -170,54 +290,26 @@ function loadTelegramPlayer(){
 }
 
 /* GAME CATEGORIES */
+
 const categories=[
-"All Games","Board Games","Card Games","Arcade","Sports","Racing",
-"Puzzle","Quiz & Trivia","Party Games","Strategy","Adventure",
-"Simulation","Casual & Challenge"
+ "All Games",
+ "Board Games",
+ "Card Games",
+ "Arcade",
+ "Sports",
+ "Racing",
+ "Puzzle",
+ "Quiz & Trivia",
+ "Party Games",
+ "Strategy",
+ "Adventure",
+ "Simulation",
+ "Casual & Challenge"
 ];
 
-/* GAME LIST */
-const games=[
-["🍌","RANDI UNO","Card Games","#uno"],
-["🧱","Bloxd.io","Adventure","https://www.crazygames.com/game/bloxdhop-io"],
-["⛏️","Miniblox","Adventure","https://www.crazygames.com/game/miniblox"],
-["🧠","Steal Brainrot Online","Casual & Challenge","https://www.crazygames.com/game/steal-brainrot-online"],
-["🧩","Merge & Steal Brainrot","Puzzle","https://www.crazygames.com/game/merge-steal-brainrot"],
-["🏎️","Smash Karts","Racing","https://www.crazygames.com/game/smash-karts"],
-["🏁","PolyTrack","Racing","https://www.crazygames.com/game/polytrack"],
-["🎱","8 Ball Pool","Sports","https://www.crazygames.com/game/8-ball-pool-billiards-multiplayer"],
-["🃏","Four Colors","Card Games","https://www.crazygames.com/game/uno-online"],
-["🌍","Openfront","Strategy","https://www.crazygames.com/game/openfront-gsw"],
-["🔷","Hexanaut.io","Arcade","https://www.crazygames.com/game/hexanaut-io"],
-["🌱","Growden.io","Simulation","https://www.crazygames.com/"],
-["🏙️","Meeland.io","Simulation","https://www.crazygames.com/"],
-["♟️","Chess","Board Games","https://www.chess.com/play"],
-["🎲","Ludo King","Board Games","https://www.ludoking.com/"],
-["🎨","Skribbl.io","Party Games","https://skribbl.io/"],
-["📞","Gartic Phone","Party Games","https://garticphone.com/"],
-["🐍","Snake","Arcade","https://playsnake.org/"],
-["⭕","Tic Tac Toe","Board Games","https://playtictactoe.org/"],
-["🧩","Jigsaw Planet","Puzzle","https://www.jigsawplanet.com/"],
-["🔢","Sudoku","Puzzle","https://sudoku.com/"],
-["⚡","Human Benchmark","Casual & Challenge","https://humanbenchmark.com/"],
-["🧠","Sporcle Quiz","Quiz & Trivia","https://www.sporcle.com/"],
-["🌍","GeoGuessr","Quiz & Trivia","https://www.geoguessr.com/"],
-["🀄","Mahjong","Board Games","https://www.mahjong.com/"],
-["🔤","Word Search","Puzzle","https://thewordsearch.com/"],
-["🃏","Solitaire","Card Games","https://www.solitaireparadise.com/"]
-];
-
-/* FAVOURITES */
 let active="All Games";
 
-let favourites=[];
-
-try{
- favourites=JSON.parse(localStorage.getItem("prideFavs")||"[]");
- if(!Array.isArray(favourites)) favourites=[];
-}catch(e){
- favourites=[];
-}
+/* CATEGORY NAVIGATION */
 
 const nav=document.getElementById("categories");
 
@@ -225,7 +317,7 @@ function renderCategories(){
 
  nav.innerHTML="";
 
- ["All Games","❤️ Favourites",...categories.slice(1)].forEach(c=>{
+ categories.forEach(c=>{
 
   const b=document.createElement("button");
 
@@ -235,140 +327,46 @@ function renderCategories(){
   b.onclick=()=>{
    active=c;
    renderCategories();
-   render();
+   updateHeading();
   };
 
   nav.appendChild(b);
+
  });
 }
 
-function toggleFav(name){
+/* HEADING */
 
- favourites=favourites.includes(name)
- ?favourites.filter(x=>x!==name)
- :[...favourites,name];
-
- try{
-  localStorage.setItem("prideFavs",JSON.stringify(favourites));
- }catch(e){}
-
- render();
-}
-
-/* RENDER GAMES */
-function render(){
-
- const q=document.getElementById("search").value.toLowerCase();
-
- const list=games.filter(g=>{
-
-  const match=
-  active==="All Games"||
-  (active==="❤️ Favourites"
-  ?favourites.includes(g[1])
-  :g[2]===active);
-
-  return match&&(
-   g[1].toLowerCase().includes(q)||
-   g[2].toLowerCase().includes(q)
-  );
- });
+function updateHeading(){
 
  document.getElementById("heading").textContent=
- active==="All Games"?"🔥 All Games":
- active==="❤️ Favourites"?"❤️ Favourite Games":
- "🎮 "+active;
+ active==="All Games"?"🔥 All Games":"🎮 "+active;
 
- const container=document.getElementById("games");
- const empty=document.getElementById("empty");
+}
 
- container.innerHTML="";
+/* SEARCH */
 
- if(!list.length){
-  empty.style.display="block";
-  return;
+document.getElementById("search").addEventListener("input",function(){
+
+ const value=this.value.trim();
+
+ if(value){
+  document.getElementById("empty").innerHTML=
+  "<h2>🔎 Searching Games</h2><p>New games will appear here as they are added.</p>";
+ }else{
+  document.getElementById("empty").innerHTML=
+  "<h2>🎮 Welcome to PRIDE ARCADE</h2><p>New games are coming soon!</p><p>Stay tuned and get ready to play.</p>";
  }
 
- empty.style.display="none";
-
- list.forEach(g=>{
-
-  const card=document.createElement("div");
-  card.className="game";
-
-  const emoji=document.createElement("div");
-  emoji.className="emoji";
-  emoji.textContent=g[0];
-
-  const title=document.createElement("h3");
-  title.textContent=g[1];
-
-  const category=document.createElement("p");
-  category.textContent=g[2];
-
-  const play=document.createElement("button");
-  play.textContent="▶ PLAY NOW";
-
-  play.onclick=()=>{
-   g[1]==="RANDI UNO"
-   ?showUno()
-   :window.open(g[3],"_blank","noopener,noreferrer");
-  };
-
-  const fav=document.createElement("button");
-  fav.className="fav";
-
-  fav.textContent=favourites.includes(g[1])
-  ?"❤️ Saved":"♡ Favourite";
-
-  fav.onclick=()=>toggleFav(g[1]);
-
-  card.append(emoji,title,category,play,fav);
-
-  container.appendChild(card);
- });
-}
-
-/* UNO NAVIGATION */
-function showUno(){
-
- ["mainHeader","profile","search","categories","heading","games","empty","mainFooter"]
- .forEach(id=>{
-  document.getElementById(id).style.display="none";
- });
-
- document.getElementById("unoScreen").style.display="block";
-
- window.scrollTo(0,0);
-}
-
-function closeUno(){
-
- ["mainHeader","profile","search","categories","heading","games","mainFooter"]
- .forEach(id=>{
-  document.getElementById(id).style.display="";
- });
-
- document.getElementById("unoScreen").style.display="none";
-
- render();
- window.scrollTo(0,0);
-}
-
-/* UNO PLACEHOLDERS */
-function startUno(){
- alert("UNO gameplay will be connected in the next development step.");
-}
-
-function showRooms(){
- alert("Create Room and Join Room will be connected in the next development step.");
-}
+});
 
 /* START APPLICATION */
+
 renderCategories();
-render();
+updateHeading();
 loadTelegramPlayer();
 
 </script>
+
 </body>
 </html>
