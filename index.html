@@ -38,20 +38,21 @@ body{
 button,input{font:inherit}
 button{color:inherit}
 
-/* HEADER */
+/* HEADER - RAINBOW PHOENIX */
 
 header{
  position:relative;
- min-height:285px;
+ min-height:310px;
  padding:45px 20px 30px;
  display:flex;
  flex-direction:column;
  justify-content:flex-end;
  text-align:center;
  background:
- linear-gradient(to bottom,#09081722,#09081766,#090817),
+ linear-gradient(to bottom,#09081705 0%,#09081718 45%,#090817dd 100%),
  url('phoenix-new.png') center 38%/cover no-repeat;
  border-bottom:1px solid #a879ff66;
+ overflow:hidden;
 }
 
 .header-top{
@@ -62,6 +63,7 @@ header{
  display:flex;
  align-items:center;
  justify-content:space-between;
+ z-index:2;
 }
 
 .brand-small{
@@ -69,18 +71,21 @@ header{
  letter-spacing:3px;
  font-weight:900;
  color:#fff;
+ text-shadow:0 2px 8px #000;
 }
 
 .status{
  padding:7px 11px;
- border:1px solid #ffffff35;
+ border:1px solid #ffffff55;
  border-radius:30px;
- background:#090817aa;
+ background:#090817bb;
  font-size:10px;
  color:#72f5c1;
 }
 
 header h1{
+ position:relative;
+ z-index:2;
  font-size:clamp(32px,8vw,49px);
  font-weight:1000;
  letter-spacing:2px;
@@ -93,11 +98,14 @@ header h1{
 }
 
 header p{
+ position:relative;
+ z-index:2;
  font-size:10px;
  letter-spacing:4px;
- color:#e5dcff;
+ color:#fff;
  font-weight:bold;
  margin:5px 0;
+ text-shadow:0 2px 8px #000;
 }
 
 /* MAIN */
@@ -519,8 +527,6 @@ footer{
 
 <body>
 
-<!-- HEADER -->
-
 <header id="mainHeader">
 
  <div class="header-top">
@@ -535,8 +541,6 @@ footer{
 
 <main>
 
-<!-- HOME -->
-
 <section id="homePage" class="page-section active">
 
  <div class="welcome">
@@ -547,149 +551,89 @@ footer{
   <div class="player-chip">✦ PLAYER</div>
  </div>
 
- <!-- FEATURE BANNER -->
-
  <div class="feature">
-
   <div class="feature-content">
-
    <span class="feature-tag">✦ ARCADE SPOTLIGHT</span>
-
    <h2>ENTER THE GAME ZONE</h2>
-
    <p>Discover exciting games and explore your arcade universe.</p>
-
    <div class="feature-button" onclick="scrollToGames()">
     EXPLORE GAMES ↗
    </div>
-
   </div>
-
  </div>
-
- <!-- ALL GAMES -->
 
  <div class="section-heading">
   <h2>ALL GAMES</h2>
  </div>
 
- <!-- SEARCH -->
-
  <div class="search-wrap">
   <span class="search-icon">⌕</span>
-
-  <input
-   class="search"
-   id="search"
-   type="search"
-   placeholder="Search your favorite games..."
-  >
+  <input class="search" id="search" type="search"
+   placeholder="Search your favorite games...">
  </div>
 
- <!-- GAME AREA -->
-
  <div id="gameArea">
-
   <div class="game-grid" id="gameGrid">
-
    <div class="empty">
     <div class="empty-icon">🎮</div>
     <h3>YOUR ARCADE STARTS HERE</h3>
     <p>New games are coming soon!<br>Stay tuned for exciting adventures.</p>
    </div>
-
   </div>
-
  </div>
 
 </section>
-
-<!-- LEADERBOARD -->
 
 <section id="leaderboardPage" class="page-section">
-
  <h2 class="section-title">🏆 LEADERBOARD</h2>
-
  <div class="placeholder">
-
   <div class="big-icon">🏆</div>
-
   <h3>THE HALL OF FAME</h3>
-
   <p>The ultimate destination for PRIDE ARCADE champions.</p>
-
   <p>Top players, rankings and scores will appear here.</p>
-
   <div class="coming-soon">LEADERBOARD COMING SOON</div>
-
  </div>
-
 </section>
 
-<!-- FAVORITES -->
-
 <section id="favoritesPage" class="page-section">
-
  <h2 class="section-title">❤️ MY FAVORITES</h2>
-
  <div id="favoritesArea">
-
   <div class="placeholder">
    <div class="big-icon">💖</div>
    <h3>YOUR FAVORITE GAMES</h3>
    <p>Save your favorite games and find them easily in one place.</p>
    <div class="coming-soon">NO FAVORITES YET</div>
   </div>
-
  </div>
-
 </section>
 
-<!-- PROFILE -->
-
 <section id="profilePage" class="page-section">
-
  <h2 class="section-title">👤 PLAYER PROFILE</h2>
 
  <div id="profile">
-
   <div class="profile-top">
-
    <img id="playerPhoto" alt="Player Photo">
-
    <div>
     <div class="profile-label">ARCADE PLAYER</div>
     <div id="playerName">Loading Player...</div>
     <div id="playerUsername"></div>
     <div id="playerId"></div>
    </div>
-
   </div>
-
  </div>
 
  <div id="profileMessage" class="placeholder">
-
   <div class="big-icon">👤</div>
-
   <h3>PLAYER PROFILE</h3>
-
   <p>Open PRIDE ARCADE through Telegram to see your player profile.</p>
-
  </div>
 
  <div class="placeholder">
-
   <div class="big-icon">✨</div>
-
   <h3>YOUR ARCADE PROFILE</h3>
-
   <p>Your player information and profile features will be available here.</p>
-
   <div class="coming-soon">MORE FEATURES COMING SOON</div>
-
  </div>
-
 </section>
 
 </main>
@@ -699,36 +643,26 @@ footer{
  GAMING FOR EVERYONE ✦
 </footer>
 
-<!-- BOTTOM NAVIGATION -->
-
 <nav class="bottom-nav">
 
  <button class="nav-item active" data-page="homePage">
-
   <span class="nav-icon">⌂</span>
   <span class="nav-label">Home</span>
-
  </button>
 
  <button class="nav-item" data-page="favoritesPage">
-
   <span class="nav-icon">♡</span>
   <span class="nav-label">Favorites</span>
-
  </button>
 
  <button class="nav-item" data-page="leaderboardPage">
-
   <span class="nav-icon">🏆</span>
   <span class="nav-label">Leaderboard</span>
-
  </button>
 
  <button class="nav-item" data-page="profilePage">
-
   <span class="nav-icon">👤</span>
   <span class="nav-label">Profile</span>
-
  </button>
 
 </nav>
@@ -736,8 +670,6 @@ footer{
 <div id="toast"></div>
 
 <script>
-
-/* TELEGRAM */
 
 const tg=window.Telegram?.WebApp;
 
@@ -751,72 +683,43 @@ if(tg){
 function loadTelegramPlayer(){
 
  const user=tg?.initDataUnsafe?.user;
-
  const profile=document.getElementById("profile");
  const photo=document.getElementById("playerPhoto");
 
  if(!user){
-
   document.getElementById("playerName").textContent="Open in Telegram";
-
   document.getElementById("profileMessage").style.display="block";
-
   photo.style.display="none";
-
   return;
  }
 
  profile.style.display="block";
-
  document.getElementById("profileMessage").style.display="none";
 
  const name=[user.first_name,user.last_name]
-  .filter(Boolean).join(" ")||"Player";
+ .filter(Boolean).join(" ")||"Player";
 
  document.getElementById("playerName").textContent=name;
-
  document.getElementById("welcomeText").textContent=
-  "Welcome, "+user.first_name+"!";
+ "Welcome, "+user.first_name+"!";
 
  document.getElementById("playerUsername").textContent=
-  user.username?"@"+user.username:"Username not available";
+ user.username?"@"+user.username:"Username not available";
 
  document.getElementById("playerId").textContent=
-  "Telegram ID: "+user.id;
+ "Telegram ID: "+user.id;
 
  if(user.photo_url){
-
   photo.src=user.photo_url;
   photo.style.display="block";
-
  }else{
-
   photo.style.display="none";
-
  }
-
 }
 
 /* GAMES LIST */
 
-/*
-Add new games inside this array.
-
-Example:
-
-{
- name:"GAME NAME",
- subtitle:"Multiplayer Game",
- icon:"🎮",
- color:"#a879ff",
- url:"https://example.com"
-}
-
-*/
-
-const games=[
-
-];
+const games=[];
 
 /* GAME RENDER */
 
@@ -828,7 +731,7 @@ function renderGames(){
  grid.innerHTML="";
 
  let filtered=games.filter(game=>
-  game.name.toLowerCase().includes(query)
+ game.name.toLowerCase().includes(query)
  );
 
  if(filtered.length===0){
@@ -837,32 +740,26 @@ function renderGames(){
   empty.className="empty";
 
   if(games.length===0){
-
    empty.innerHTML=`
     <div class="empty-icon">🎮</div>
     <h3>YOUR ARCADE STARTS HERE</h3>
     <p>New games are coming soon!<br>Stay tuned for exciting adventures.</p>
    `;
-
   }else{
-
    empty.innerHTML=`
     <div class="empty-icon">🔎</div>
     <h3>NO GAMES FOUND</h3>
     <p>Try searching with another game name.</p>
    `;
-
   }
 
   grid.appendChild(empty);
-
   return;
  }
 
  filtered.forEach(game=>{
 
   const card=document.createElement("div");
-
   card.className="game-card";
   card.style.setProperty("--glow",game.color||"#a879ff");
 
@@ -887,50 +784,34 @@ function renderGames(){
   favorite.textContent="♡";
   favorite.title="Add to favorites";
 
-  const isSaved=game.isFavorite===true;
-  if(isSaved){
+  if(game.isFavorite===true){
    favorite.classList.add("saved");
    favorite.textContent="♥";
   }
 
   favorite.addEventListener("click",event=>{
-
    event.stopPropagation();
-
    game.isFavorite=!game.isFavorite;
-
    favorite.classList.toggle("saved",game.isFavorite);
    favorite.textContent=game.isFavorite?"♥":"♡";
-
    renderFavorites();
-
    showToast(game.isFavorite?
-    "Added to Favorites":
-    "Removed from Favorites"
-   );
-
+   "Added to Favorites":"Removed from Favorites");
   });
 
   card.append(icon,name,subtitle,play,favorite);
 
   card.addEventListener("click",()=>{
-
    if(game.url){
-    if(tg){
-     tg.openLink(game.url);
-    }else{
-     window.open(game.url,"_blank");
-    }
+    if(tg)tg.openLink(game.url);
+    else window.open(game.url,"_blank");
    }else{
     showToast("Game link coming soon!");
    }
-
   });
 
   grid.appendChild(card);
-
  });
-
 }
 
 /* SEARCH */
@@ -942,13 +823,10 @@ document.getElementById("search").addEventListener("input",renderGames);
 function renderFavorites(){
 
  const area=document.getElementById("favoritesArea");
-
  const favoriteGames=games.filter(game=>game.isFavorite);
-
  area.innerHTML="";
 
  if(favoriteGames.length===0){
-
   area.innerHTML=`
    <div class="placeholder">
     <div class="big-icon">💖</div>
@@ -957,7 +835,6 @@ function renderFavorites(){
     <div class="coming-soon">NO FAVORITES YET</div>
    </div>
   `;
-
   return;
  }
 
@@ -984,22 +861,18 @@ function renderFavorites(){
   card.append(icon,name,subtitle);
 
   card.addEventListener("click",()=>{
-
    if(game.url){
     if(tg)tg.openLink(game.url);
     else window.open(game.url,"_blank");
    }else{
     showToast("Game link coming soon!");
    }
-
   });
 
   grid.appendChild(card);
-
  });
 
  area.appendChild(grid);
-
 }
 
 /* NAVIGATION */
@@ -1014,46 +887,30 @@ function openPage(pageId){
 
  const target=document.getElementById(pageId);
 
- if(target){
-  target.classList.add("active");
- }
+ if(target)target.classList.add("active");
 
  navItems.forEach(button=>{
-
-  button.classList.toggle(
-   "active",
-   button.dataset.page===pageId
-  );
-
+  button.classList.toggle("active",button.dataset.page===pageId);
  });
 
- if(pageId==="favoritesPage"){
-  renderFavorites();
- }
+ if(pageId==="favoritesPage")renderFavorites();
 
  window.scrollTo({top:0,behavior:"smooth"});
-
 }
 
 navItems.forEach(button=>{
-
  button.addEventListener("click",()=>{
-
   openPage(button.dataset.page);
-
  });
-
 });
 
 /* EXPLORE GAMES */
 
 function scrollToGames(){
-
  document.getElementById("search").scrollIntoView({
   behavior:"smooth",
   block:"center"
  });
-
 }
 
 /* TOAST */
@@ -1063,7 +920,6 @@ let toastTimer;
 function showToast(message){
 
  const toast=document.getElementById("toast");
-
  toast.textContent=message;
  toast.style.display="block";
 
@@ -1072,7 +928,6 @@ function showToast(message){
  toastTimer=setTimeout(()=>{
   toast.style.display="none";
  },2300);
-
 }
 
 /* START */
