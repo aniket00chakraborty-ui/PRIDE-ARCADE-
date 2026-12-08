@@ -94,13 +94,9 @@ main{width:100%;max-width:900px;margin:auto;padding:15px 17px 30px}
 .game-card:active{transform:scale(.97)}
 .game-card:hover{border-color:var(--glow)}
 .game-art{
- height:130px;position:relative;display:flex;align-items:center;justify-content:center;
+ height:145px;position:relative;display:flex;align-items:center;justify-content:center;
  overflow:hidden;
  background:radial-gradient(circle at 50% 50%,var(--artglow),transparent 70%),linear-gradient(145deg,var(--artbg),#111024);
-}
-.game-art:after{
- content:"";position:absolute;width:150px;height:100px;border:1px solid #ffffff12;
- border-radius:50%;transform:rotate(-25deg);pointer-events:none;
 }
 .game-info{padding:12px 12px 14px}
 .game-name{font-size:14px;font-weight:900;line-height:1.3}
@@ -115,68 +111,59 @@ main{width:100%;max-width:900px;margin:auto;padding:15px 17px 30px}
 .game-favorite{width:35px;height:35px;flex-shrink:0;border:1px solid #ffffff25;background:#ffffff0b;border-radius:10px;font-size:17px;cursor:pointer}
 .game-favorite.saved{color:#ff65c8;border-color:#ff65c877;background:#ff65c81b}
 
-/* CARROM ART */
-.carrom-board{
- position:relative;width:112px;height:112px;
- background:linear-gradient(145deg,#f5d7a2,#bd8148 55%,#e9bd7a);
- border:8px solid #63391f;border-radius:7px;
- box-shadow:0 9px 18px #000b,inset 0 0 0 2px #f5d7a2,inset 0 0 0 5px #86512d;
- transform:rotate(-6deg);
-}
-.carrom-board:before{
- content:"";position:absolute;inset:8px;border:1px solid #81502b;
- background:linear-gradient(90deg,transparent 49.5%,#86532c 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,#86532c 50%,transparent 50.5%);
-}
-.carrom-board:after{
- content:"";position:absolute;width:12px;height:12px;top:1px;left:1px;
- border-radius:50%;background:#171018;
- box-shadow:76px 0 #171018,0 76px #171018,76px 76px #171018;
-}
-.coin{position:absolute;z-index:2;width:17px;height:17px;border-radius:50%;border:2px solid #d8c3a0;background:radial-gradient(circle at 35% 30%,#fff,#28212a 65%);box-shadow:0 2px 4px #0008}
-.coin.white{background:radial-gradient(circle at 35% 30%,#fff,#ddd0ba);border-color:#fff}
-.coin.red{background:radial-gradient(circle at 35% 30%,#ff9a9a,#bb174a);border-color:#ffbecb}
-.carrom-2 .c1{left:33px;top:33px}
-.carrom-2 .c2{left:53px;top:48px}
-.carrom-2 .c3{left:41px;top:62px;width:12px;height:12px}
-
-/* PRIDE CARROM ART */
-.pride-carrom-board{
- position:relative;width:112px;height:112px;border:8px solid #573019;border-radius:7px;
- background:linear-gradient(145deg,#f1d19b,#c18a50 55%,#e9c38a);
- box-shadow:0 8px 18px #000a,inset 0 0 0 2px #dcae6d,inset 0 0 0 4px #70401f;
- transform:rotate(-6deg);
-}
-.pride-carrom-board:before{
- content:"";position:absolute;inset:8px;border:1px solid #81502b;
- background:linear-gradient(90deg,transparent 49.5%,#86532c 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,#86532c 50%,transparent 50.5%);opacity:.75;
-}
-.pride-carrom-board:after{
- content:"";position:absolute;width:12px;height:12px;top:1px;left:1px;border-radius:50%;
- background:#171018;box-shadow:76px 0 #171018,0 76px #171018,76px 76px #171018;
-}
-.pride-board-center{
- position:absolute;z-index:1;width:42px;height:42px;left:27px;top:27px;
- border:2px solid #81502b;border-radius:50%;display:flex;align-items:center;
- justify-content:center;color:#80502d;font-size:15px;font-weight:1000;
-}
-.pride-coin{position:absolute;z-index:3;width:16px;height:16px;border-radius:50%;border:2px solid #ffffffbb;box-shadow:0 2px 4px #0009,inset 0 1px 2px #ffffffaa}
-.pride-coin.p1{left:25px;top:36px;background:linear-gradient(135deg,#ff5e9d,#8e42ff)}
-.pride-coin.p2{left:42px;top:29px;background:linear-gradient(135deg,#ffe66d,#ff8b38)}
-.pride-coin.p3{left:58px;top:38px;background:linear-gradient(135deg,#58e7cf,#2188db)}
-.pride-coin.p4{left:34px;top:54px;background:linear-gradient(135deg,#b7ff79,#20a879)}
-.pride-coin.p5{left:53px;top:56px;background:radial-gradient(circle at 35% 30%,#ffaaaa,#c51d46);border-color:#ffd3d9}
-
-/* GAME SYMBOLS */
-.symbol-art{
- position:relative;z-index:1;width:100%;height:100%;
+/* REALISTIC SVG ART */
+.real-art{
+ width:100%;height:100%;position:relative;z-index:1;
  display:flex;align-items:center;justify-content:center;
- font-size:62px;font-weight:1000;
- filter:drop-shadow(0 7px 10px #0009);
+ filter:drop-shadow(0 8px 9px #0008);
 }
-.symbol-art.cards{font-size:43px;letter-spacing:-12px}
-.symbol-art.connect{font-size:46px;letter-spacing:5px}
-.symbol-art.business-art{font-size:54px}
-.symbol-art.uno-art{font-size:37px;font-style:italic;color:#ffdf45;text-shadow:3px 3px #d21b36,-2px -2px #244ac9}
+.real-art svg{width:100%;height:100%;max-width:180px;max-height:140px;overflow:visible}
+
+/* CHECKERS - PRESERVED */
+.checkers-board{
+ width:112px;height:112px;padding:5px;
+ display:grid;grid-template-columns:repeat(8,1fr);
+ grid-template-rows:repeat(8,1fr);
+ border:5px solid #b58a57;border-radius:5px;
+ background:#d8b47b;box-shadow:0 8px 18px #000b;
+ transform:rotate(-5deg);
+}
+.checker-square{display:flex;align-items:center;justify-content:center}
+.checker-square.dark{background:#553321}
+.checker-square.light{background:#e8c994}
+.checker-piece{
+ width:10px;height:10px;border-radius:50%;
+ box-shadow:0 2px 3px #0009,inset 0 1px 2px #ffffff77;
+}
+.checker-piece.black{
+ background:radial-gradient(circle at 35% 25%,#777,#17151c 65%);
+ border:1px solid #aaa;
+}
+.checker-piece.white{
+ background:radial-gradient(circle at 35% 25%,#fff,#c7c4c0 75%);
+ border:1px solid #fff;
+}
+
+/* FOUR IN A ROW - PRESERVED */
+.fourrow-board{
+ width:112px;height:124px;padding:8px;
+ display:grid;grid-template-columns:repeat(7,1fr);
+ grid-template-rows:repeat(6,1fr);gap:4px;
+ border:4px solid #55aaff;border-radius:12px;
+ background:linear-gradient(145deg,#267be0,#123d9a);
+ box-shadow:0 9px 20px #000b,inset 0 0 12px #ffffff25;
+}
+.fourrow-hole{
+ display:flex;align-items:center;justify-content:center;
+ border-radius:50%;background:#090817;
+ box-shadow:inset 0 3px 5px #000,inset 0 0 4px #ffffff22;
+}
+.fourrow-disc{
+ width:100%;height:100%;border-radius:50%;
+ box-shadow:0 2px 4px #0009,inset 0 2px 4px #ffffff66;
+}
+.fourrow-disc.red{background:radial-gradient(circle at 35% 25%,#ffaaaa,#f02042 65%,#a90029)}
+.fourrow-disc.blue{background:radial-gradient(circle at 35% 25%,#b7eaff,#258bff 65%,#0750b5)}
 
 /* STATUS */
 .game-status{
@@ -216,7 +203,7 @@ main{width:100%;max-width:900px;margin:auto;padding:15px 17px 30px}
 .launch-top{display:flex;justify-content:space-between;align-items:center}
 .launch-status{font-size:9px;letter-spacing:2px;color:#72f5c1;font-weight:900}
 .close-launch{width:32px;height:32px;border-radius:50%;border:1px solid #ffffff25;background:#ffffff10;font-size:18px;cursor:pointer}
-.launch-art{height:155px;margin:17px 0;border-radius:17px;overflow:hidden;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle,var(--artglow),transparent 70%),linear-gradient(145deg,var(--artbg),#0e0b1c)}
+.launch-art{height:165px;margin:17px 0;border-radius:17px;overflow:hidden;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle,var(--artglow),transparent 70%),linear-gradient(145deg,var(--artbg),#0e0b1c)}
 .launch-art .game-art{width:100%;height:100%;background:transparent}
 .launch-heading{font-size:15px;font-weight:900;text-align:center;letter-spacing:2px;background:linear-gradient(90deg,#ff65c8,#a879ff,#55e5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .launch-title{font-size:25px;font-weight:1000;letter-spacing:1px;text-align:center;margin:10px 0}
@@ -245,7 +232,7 @@ footer{text-align:center;color:#89829f;font-size:11px;line-height:1.8;padding:22
  .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .feature{min-height:190px;padding:30px}
  .feature h2{font-size:28px}
- .game-art{height:150px}
+ .game-art{height:155px}
 }
 @media(min-width:950px){.game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:350px){
@@ -356,8 +343,7 @@ footer{text-align:center;color:#89829f;font-size:11px;line-height:1.8;padding:22
 
 </main>
 
-<footer>© 2026 PRIDE ARCADE<br>GAMING FOR EVERYONE ✦<br>ᴘᴏᴡᴇʀᴇᴅ ʙʏ PRIDE FEDERATION 🏳️‍🌈
-</footer>
+<footer>© 2026 PRIDE ARCADE<br>GAMING FOR EVERYONE ✦<br>ᴘᴏᴡᴇʀᴇᴅ ʙʏ PRIDE FEDERATION 🏳️‍🌈</footer>
 
 <nav class="bottom-nav">
  <button class="nav-item active" data-page="homePage"><span class="nav-icon">⌂</span><span class="nav-label">Home</span></button>
@@ -405,8 +391,9 @@ function loadTelegramPlayer(){
  profile.style.display="block";
  document.getElementById("profileMessage").style.display="none";
 
- const name=[user.first_name,user.last_name].filter(Boolean).join(" ")||"Player";
- document.getElementById("playerName").textContent=name;
+ document.getElementById("playerName").textContent=
+ [user.first_name,user.last_name].filter(Boolean).join(" ")||"Player";
+
  document.getElementById("welcomeText").textContent="Welcome, "+user.first_name+"!";
  document.getElementById("playerUsername").textContent=user.username?"@"+user.username:"Username not available";
  document.getElementById("playerId").textContent="Telegram ID: "+user.id;
@@ -417,47 +404,289 @@ function loadTelegramPlayer(){
 
 /* ARTWORK */
 function artwork(type){
- if(type==="carrom2"){
-  return `<div class="carrom-board carrom-2">
-   <span class="coin white c1"></span>
-   <span class="coin c2"></span>
-   <span class="coin red c3"></span>
-  </div>`;
+
+ /* CHECKERS - ORIGINAL DESIGN PRESERVED */
+ if(type==="checkers"){
+  let board="";
+  for(let r=0;r<8;r++){
+   for(let c=0;c<8;c++){
+    let dark=(r+c)%2===1;
+    let piece="";
+    if(dark && r<3)piece='<span class="checker-piece black"></span>';
+    if(dark && r>4)piece='<span class="checker-piece white"></span>';
+    board+=`<div class="checker-square ${dark?"dark":"light"}">${piece}</div>`;
+   }
+  }
+  return `<div class="checkers-board">${board}</div>`;
  }
 
- if(type==="pridecarrom"){
-  return `<div class="pride-carrom-board">
-   <div class="pride-board-center">♛</div>
-   <span class="pride-coin p1"></span>
-   <span class="pride-coin p2"></span>
-   <span class="pride-coin p3"></span>
-   <span class="pride-coin p4"></span>
-   <span class="pride-coin p5"></span>
-  </div>`;
+ /* FOUR IN A ROW - ORIGINAL DESIGN PRESERVED */
+ if(type==="fourrow"){
+  let board="";
+  for(let r=0;r<6;r++){
+   for(let c=0;c<7;c++){
+    let piece="";
+    if(r===4 && c>=1 && c<=4)
+     piece='<span class="fourrow-disc red"></span>';
+    else if((r===5 && c===0)||(r===5 && c===5)||(r===3 && c===6))
+     piece='<span class="fourrow-disc blue"></span>';
+
+    board+=`<div class="fourrow-hole">${piece}</div>`;
+   }
+  }
+  return `<div class="fourrow-board">${board}</div>`;
  }
+
+ const svgStart=`<div class="real-art"><svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg">`;
+ const svgEnd=`</svg></div>`;
 
  const art={
-  chess:["♟",""],
-  uno:["UNO","uno-art"],
-  battleship:["🚢",""],
-  penguingolf:["🐧",""],
-  fourrow:["🔴🔵","connect"],
-  checkers:["🔴⚫",""],
-  eightball:["🎱",""],
-  tictactoe:["❌⭕",""],
-  business:["🏢","business-art"],
-  rummy:["🃏","cards"],
-  spades:["♠",""]
+
+ /* CARROM */
+ carrom2:`
+ <defs>
+ <linearGradient id="wood" x2="1" y2="1">
+ <stop stop-color="#ffe3a7"/><stop offset=".5" stop-color="#b97736"/><stop offset="1" stop-color="#edc080"/>
+ </linearGradient>
+ <radialGradient id="coin"><stop stop-color="#fff"/><stop offset=".5" stop-color="#d5c7aa"/><stop offset="1" stop-color="#725a42"/></radialGradient>
+ </defs>
+ <rect x="23" y="12" width="134" height="116" rx="7" fill="#452615"/>
+ <rect x="28" y="17" width="124" height="106" rx="3" fill="url(#wood)" stroke="#f7d79c" stroke-width="3"/>
+ <rect x="39" y="28" width="102" height="84" fill="none" stroke="#704321" stroke-width="2"/>
+ <path d="M90 28V112 M39 70H141" stroke="#86552e" stroke-width="1.5"/>
+ <circle cx="90" cy="70" r="17" fill="none" stroke="#8d5429" stroke-width="2"/>
+ <circle cx="35" cy="24" r="7" fill="#161015"/><circle cx="145" cy="24" r="7" fill="#161015"/>
+ <circle cx="35" cy="116" r="7" fill="#161015"/><circle cx="145" cy="116" r="7" fill="#161015"/>
+ <g fill="url(#coin)" stroke="#fff0d0" stroke-width="1">
+ <circle cx="77" cy="63" r="9"/><circle cx="100" cy="61" r="9"/>
+ <circle cx="86" cy="83" r="9"/><circle cx="105" cy="84" r="9"/>
+ </g>
+ <circle cx="90" cy="70" r="7" fill="#d51e48" stroke="#ff9bb2" stroke-width="2"/>
+ <circle cx="116" cy="49" r="7" fill="#17151a" stroke="#aaa" stroke-width="2"/>
+ `,
+
+ /* PRIDE CARROM */
+ pridecarrom:`
+ <defs>
+ <linearGradient id="wood2" x2="1" y2="1">
+ <stop stop-color="#ffe1a3"/><stop offset=".5" stop-color="#b87943"/><stop offset="1" stop-color="#e9bd7d"/>
+ </linearGradient>
+ <linearGradient id="rainbow">
+ <stop stop-color="#ff416d"/><stop offset=".22" stop-color="#ffae35"/>
+ <stop offset=".43" stop-color="#fff05b"/><stop offset=".62" stop-color="#3ee58b"/>
+ <stop offset=".8" stop-color="#33baff"/><stop offset="1" stop-color="#a75aff"/>
+ </linearGradient>
+ </defs>
+ <rect x="23" y="12" width="134" height="116" rx="8" fill="#4b2a17"/>
+ <rect x="28" y="17" width="124" height="106" rx="3" fill="url(#wood2)" stroke="#f6d49b" stroke-width="3"/>
+ <rect x="40" y="29" width="100" height="82" fill="none" stroke="#83542c" stroke-width="2"/>
+ <path d="M40 70H140 M90 29V111" stroke="#9a6337"/>
+ <circle cx="90" cy="70" r="19" fill="none" stroke="#86512c" stroke-width="2"/>
+ <circle cx="35" cy="24" r="7" fill="#161015"/><circle cx="145" cy="24" r="7" fill="#161015"/>
+ <circle cx="35" cy="116" r="7" fill="#161015"/><circle cx="145" cy="116" r="7" fill="#161015"/>
+ <g stroke="#fff" stroke-width="1.5">
+ <circle cx="75" cy="58" r="9" fill="#ff4f83"/>
+ <circle cx="100" cy="57" r="9" fill="#ffcc3e"/>
+ <circle cx="84" cy="83" r="9" fill="#36c8ed"/>
+ <circle cx="106" cy="83" r="9" fill="#52cf87"/>
+ <circle cx="90" cy="70" r="9" fill="url(#rainbow)"/>
+ </g>
+ `,
+
+ /* CHESS */
+ chess:`
+ <defs>
+ <linearGradient id="chessgold" x2="0" y2="1">
+ <stop stop-color="#fff1b3"/><stop offset=".5" stop-color="#bd8739"/><stop offset="1" stop-color="#65401d"/>
+ </linearGradient>
+ </defs>
+ <path d="M25 103L155 103L145 121H35Z" fill="#68431f" stroke="#e4b86a" stroke-width="3"/>
+ <g transform="translate(28 0)">
+ <path d="M18 103L30 90L27 70L35 62L35 52L43 48L51 55L51 68L58 76L55 91L66 103Z" fill="url(#chessgold)" stroke="#fff0b7" stroke-width="2"/>
+ <path d="M37 48L37 29L30 22L37 17L44 22L39 29L44 48Z" fill="url(#chessgold)" stroke="#fff0b7" stroke-width="2"/>
+ <path d="M22 103H62" stroke="#fff0b7" stroke-width="3"/>
+ </g>
+ <g transform="translate(95 10)">
+ <path d="M9 93L17 79L13 65L22 57L30 63L38 57L47 66L42 80L51 93Z" fill="url(#chessgold)" stroke="#fff0b7" stroke-width="2"/>
+ <path d="M19 57L19 44L12 36L20 29L27 34L34 29L42 37L34 45L34 57Z" fill="url(#chessgold)" stroke="#fff0b7" stroke-width="2"/>
+ <path d="M27 29V16 M21 22H34" stroke="#fff0b7" stroke-width="4"/>
+ <path d="M8 93H52" stroke="#fff0b7" stroke-width="3"/>
+ </g>
+ <path d="M15 119H165" stroke="#d4a65b" stroke-width="4"/>
+ `,
+
+ /* UNO */
+ uno:`
+ <defs>
+ <linearGradient id="unobg" x2="1" y2="1">
+ <stop stop-color="#ffdb46"/><stop offset="1" stop-color="#e62d40"/>
+ </linearGradient>
+ </defs>
+ <g transform="rotate(-15 85 70)">
+ <rect x="36" y="14" width="105" height="118" rx="13" fill="#e8d9d3" stroke="#fff" stroke-width="4"/>
+ <rect x="42" y="20" width="93" height="106" rx="10" fill="#e52637"/>
+ <ellipse cx="89" cy="72" rx="37" ry="48" transform="rotate(-28 89 72)" fill="#fff"/>
+ <ellipse cx="91" cy="72" rx="30" ry="40" transform="rotate(-28 91 72)" fill="#e52637"/>
+ <text x="89" y="84" text-anchor="middle" font-size="35" font-weight="1000" font-style="italic" fill="#ffeb43" stroke="#b51c2e" stroke-width="2" paint-order="stroke">UNO</text>
+ <text x="49" y="34" font-size="12" font-weight="bold" fill="#fff">UNO</text>
+ <text x="126" y="117" font-size="12" font-weight="bold" fill="#fff" transform="rotate(180 126 117)">UNO</text>
+ </g>
+ `,
+
+ /* BATTLESHIP */
+ battleship:`
+ <defs>
+ <linearGradient id="sea" x2="0" y2="1">
+ <stop stop-color="#52c9ee"/><stop offset="1" stop-color="#06385e"/>
+ </linearGradient>
+ <linearGradient id="ship" x2="0" y2="1">
+ <stop stop-color="#cbd7df"/><stop offset=".5" stop-color="#596b7b"/><stop offset="1" stop-color="#273849"/>
+ </linearGradient>
+ </defs>
+ <path d="M10 94Q30 79 50 94T90 94T130 94T170 94V135H10Z" fill="url(#sea)"/>
+ <path d="M15 111Q38 99 60 111T105 111T150 111T180 111" fill="none" stroke="#9cecff" stroke-width="3"/>
+ <path d="M25 78L145 78L160 96L140 109H43L20 96Z" fill="url(#ship)" stroke="#d6e3ec" stroke-width="2"/>
+ <rect x="60" y="54" width="52" height="24" fill="#a7b5c1" stroke="#e7f3ff" stroke-width="2"/>
+ <rect x="72" y="43" width="30" height="12" fill="#c4d1db"/>
+ <rect x="84" y="30" width="5" height="14" fill="#b6c4d0"/>
+ <path d="M88 30L103 36L88 39Z" fill="#ffdb5a"/>
+ <rect x="45" y="67" width="12" height="8" fill="#293d4e"/>
+ <rect x="117" y="67" width="12" height="8" fill="#293d4e"/>
+ <path d="M54 52L40 35 M54 52L64 37" stroke="#a7d7ee" stroke-width="2"/>
+ <circle cx="35" cy="27" r="5" fill="#ff775e"/>
+ `,
+
+ /* PENGUIN GOLF */
+ penguingolf:`
+ <defs>
+ <linearGradient id="grass" x2="0" y2="1">
+ <stop stop-color="#a4ef77"/><stop offset="1" stop-color="#278d54"/>
+ </linearGradient>
+ </defs>
+ <ellipse cx="90" cy="119" rx="69" ry="12" fill="#155e43"/>
+ <path d="M17 107Q55 91 90 105T163 107V125H17Z" fill="url(#grass)"/>
+ <path d="M120 95L155 95" stroke="#fff" stroke-width="3"/>
+ <path d="M150 95V48L165 55V95Z" fill="#ff65c8"/>
+ <circle cx="150" cy="95" r="5" fill="#fff"/>
+ <ellipse cx="81" cy="72" rx="25" ry="36" fill="#161b2b"/>
+ <ellipse cx="81" cy="80" rx="16" ry="23" fill="#f5f3ed"/>
+ <circle cx="72" cy="53" r="4" fill="#fff"/>
+ <circle cx="90" cy="53" r="4" fill="#fff"/>
+ <circle cx="73" cy="53" r="2" fill="#111"/>
+ <circle cx="91" cy="53" r="2" fill="#111"/>
+ <path d="M80 62L97 68L80 72Z" fill="#ff9e37"/>
+ <path d="M57 76L42 95L58 89 M104 76L119 95L103 89" fill="#202b42" stroke="#080f1e" stroke-width="2"/>
+ <path d="M68 105L62 116 M93 105L99 116" stroke="#ffb64e" stroke-width="5"/>
+ <circle cx="132" cy="106" r="6" fill="#fff" stroke="#ddd" stroke-width="1"/>
+ <path d="M132 99L150 54" stroke="#b8c7d3" stroke-width="3"/>
+ `,
+
+ /* 8 BALL POOL */
+ eightball:`
+ <defs>
+ <radialGradient id="poolball" cx=".32" cy=".25">
+ <stop stop-color="#777"/><stop offset=".4" stop-color="#20232b"/><stop offset="1" stop-color="#050609"/>
+ </radialGradient>
+ </defs>
+ <rect x="18" y="25" width="144" height="92" rx="10" fill="#68432c" stroke="#c48b4e" stroke-width="5"/>
+ <rect x="27" y="34" width="126" height="74" rx="4" fill="#086b48" stroke="#183d2d" stroke-width="3"/>
+ <circle cx="32" cy="39" r="6" fill="#080b0b"/>
+ <circle cx="148" cy="39" r="6" fill="#080b0b"/>
+ <circle cx="32" cy="103" r="6" fill="#080b0b"/>
+ <circle cx="148" cy="103" r="6" fill="#080b0b"/>
+ <circle cx="90" cy="72" r="18" fill="url(#poolball)" stroke="#aaa" stroke-width="2"/>
+ <circle cx="90" cy="72" r="10" fill="#fff"/>
+ <text x="90" y="77" text-anchor="middle" font-size="13" font-weight="bold" fill="#050505">8</text>
+ <circle cx="58" cy="56" r="9" fill="#f3bd24" stroke="#fff" stroke-width="1"/>
+ <circle cx="119" cy="87" r="9" fill="#e53a43" stroke="#fff" stroke-width="1"/>
+ <circle cx="115" cy="49" r="8" fill="#fff" stroke="#ddd" stroke-width="1"/>
+ <path d="M20 12L70 36" stroke="#d8ad75" stroke-width="5" stroke-linecap="round"/>
+ `,
+
+ /* TIC TAC TOE */
+ tictactoe:`
+ <defs>
+ <linearGradient id="ttt" x2="1" y2="1">
+ <stop stop-color="#7e57ff"/><stop offset="1" stop-color="#38216f"/>
+ </linearGradient>
+ </defs>
+ <rect x="24" y="12" width="132" height="116" rx="13" fill="#20183f" stroke="#a879ff" stroke-width="3"/>
+ <path d="M68 25V115 M112 25V115 M35 54H145 M35 87H145" stroke="#d4b7ff" stroke-width="5" stroke-linecap="round"/>
+ <path d="M39 32L62 47 M62 32L39 47" stroke="#ff5f86" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="90" cy="39" r="11" fill="none" stroke="#55e5ff" stroke-width="7"/>
+ <path d="M122 28L143 49 M143 28L122 49" stroke="#ff5f86" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="46" cy="70" r="11" fill="none" stroke="#55e5ff" stroke-width="7"/>
+ <path d="M79 59L101 81 M101 59L79 81" stroke="#ff5f86" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="133" cy="103" r="11" fill="none" stroke="#55e5ff" stroke-width="7"/>
+ `,
+
+ /* BUSINESS */
+ business:`
+ <defs>
+ <linearGradient id="house" x2="0" y2="1">
+ <stop stop-color="#fff0bd"/><stop offset="1" stop-color="#d49a45"/>
+ </linearGradient>
+ </defs>
+ <path d="M15 106L90 119L165 106L90 92Z" fill="#3e285e" stroke="#a879ff" stroke-width="2"/>
+ <g transform="translate(18 20)">
+ <rect x="0" y="32" width="49" height="61" fill="#e2b45e" stroke="#fff0bb" stroke-width="2"/>
+ <path d="M-5 32L24 7L54 32Z" fill="#c84d69" stroke="#ffe0b3" stroke-width="2"/>
+ <rect x="10" y="43" width="11" height="13" fill="#74c9ff"/>
+ <rect x="30" y="43" width="11" height="13" fill="#74c9ff"/>
+ <rect x="18" y="69" width="14" height="24" fill="#80502e"/>
+ </g>
+ <g transform="translate(79 7)">
+ <rect x="0" y="38" width="60" height="75" fill="#5b91c1" stroke="#d4edff" stroke-width="2"/>
+ <path d="M-4 38L30 9L64 38Z" fill="#e6ad57" stroke="#ffe3a5" stroke-width="2"/>
+ <g fill="#c4ecff">
+ <rect x="9" y="48" width="12" height="13"/>
+ <rect x="39" y="48" width="12" height="13"/>
+ <rect x="9" y="72" width="12" height="13"/>
+ <rect x="39" y="72" width="12" height="13"/>
+ </g>
+ <rect x="24" y="91" width="13" height="22" fill="#65452f"/>
+ </g>
+ <circle cx="32" cy="117" r="10" fill="#d7a72d" stroke="#ffe59a" stroke-width="2"/>
+ <text x="32" y="121" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">₹</text>
+ `,
+
+ /* RUMMY */
+ rummy:`
+ <g transform="rotate(-17 65 70)">
+ <rect x="25" y="18" width="75" height="105" rx="8" fill="#fff" stroke="#d8d8d8" stroke-width="2"/>
+ <text x="36" y="43" font-size="22" font-weight="bold" fill="#d82b45">A</text>
+ <text x="36" y="68" font-size="23" fill="#d82b45">♥</text>
+ <text x="61" y="105" font-size="35" fill="#d82b45">♥</text>
+ </g>
+ <g transform="rotate(12 110 70)">
+ <rect x="76" y="15" width="75" height="105" rx="8" fill="#fff" stroke="#ddd" stroke-width="2"/>
+ <text x="87" y="40" font-size="22" font-weight="bold" fill="#17151c">K</text>
+ <text x="87" y="66" font-size="24" fill="#17151c">♠</text>
+ <text x="112" y="104" font-size="35" fill="#17151c">♠</text>
+ </g>
+ `,
+
+ /* SPADES */
+ spades:`
+ <g transform="rotate(-12 90 70)">
+ <rect x="36" y="13" width="108" height="117" rx="12" fill="#fff" stroke="#e6e6e6" stroke-width="3"/>
+ <text x="47" y="42" font-size="23" font-weight="bold" fill="#17151c">A</text>
+ <text x="47" y="70" font-size="23" fill="#17151c">♠</text>
+ <path d="M90 47C70 70 60 79 76 91C83 96 89 90 90 84C91 90 97 96 104 91C120 79 110 70 90 47Z" fill="#15151b"/>
+ <path d="M83 94L97 94L101 109H79Z" fill="#15151b"/>
+ <text x="120" y="120" text-anchor="middle" font-size="21" font-weight="bold" fill="#17151c" transform="rotate(180 120 120)">A</text>
+ </g>
+ `
+
  };
 
- const item=art[type]||["🎮",""];
- return `<div class="symbol-art ${item[1]}">${item[0]}</div>`;
+ return svgStart+(art[type]||`<text x="90" y="80" text-anchor="middle" fill="white" font-size="45">🎮</text>`)+svgEnd;
 }
 
 /* GAMES DATABASE */
 const games=[
  {
-  id:"carrom2",name:"CARROM",subtitle:"Carrom • 2 Players",
+  id:"carrom2",name:"CARROM",subtitle:"Classic Carrom Board",
   color:"#ff65c8",artbg:"#402515",artglow:"#ffb65c55",
   url:"https://foony.com/games/carrom",isFavorite:false
  },
@@ -489,7 +718,7 @@ const games=[
  },
  {
   id:"fourrow",name:"4 IN A ROW",subtitle:"Connect Four Challenge",
-  color:"#ff65c8",artbg:"#302044",artglow:"#ff65c855",
+  color:"#ff65c8",artbg:"#123d9a",artglow:"#258bff66",
   url:"https://foony.com/games/4-in-a-row-connect",isFavorite:false
  },
  {
