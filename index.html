@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -405,6 +404,13 @@ function loadTelegramPlayer(){
 /* ARTWORK */
 function artwork(type){
 
+ /* PRIDE CARROM - UPGRADED ROYAL PHOENIX BOARD ART */
+ if(type==="pridecarrom"){
+  return `<div class="real-art" style="padding:10px">
+   <img src="https://raw.githubusercontent.com/aniket00chakraborty-ui/PRIDE-CARROM/main/pride_carrom_board_full-1.png" alt="PRIDE CARROM" style="width:118px;height:118px;object-fit:contain;border-radius:10px;border:2px solid #f7d79c;box-shadow:0 8px 18px #000b">
+  </div>`;
+ }
+
  /* CHECKERS - ORIGINAL DESIGN PRESERVED */
  if(type==="checkers"){
   let board="";
@@ -463,34 +469,6 @@ function artwork(type){
  </g>
  <circle cx="90" cy="70" r="7" fill="#d51e48" stroke="#ff9bb2" stroke-width="2"/>
  <circle cx="116" cy="49" r="7" fill="#17151a" stroke="#aaa" stroke-width="2"/>
- `,
-
- /* PRIDE CARROM */
- pridecarrom:`
- <defs>
- <linearGradient id="wood2" x2="1" y2="1">
- <stop stop-color="#ffe1a3"/><stop offset=".5" stop-color="#b87943"/><stop offset="1" stop-color="#e9bd7d"/>
- </linearGradient>
- <linearGradient id="rainbow">
- <stop stop-color="#ff416d"/><stop offset=".22" stop-color="#ffae35"/>
- <stop offset=".43" stop-color="#fff05b"/><stop offset=".62" stop-color="#3ee58b"/>
- <stop offset=".8" stop-color="#33baff"/><stop offset="1" stop-color="#a75aff"/>
- </linearGradient>
- </defs>
- <rect x="23" y="12" width="134" height="116" rx="8" fill="#4b2a17"/>
- <rect x="28" y="17" width="124" height="106" rx="3" fill="url(#wood2)" stroke="#f6d49b" stroke-width="3"/>
- <rect x="40" y="29" width="100" height="82" fill="none" stroke="#83542c" stroke-width="2"/>
- <path d="M40 70H140 M90 29V111" stroke="#9a6337"/>
- <circle cx="90" cy="70" r="19" fill="none" stroke="#86512c" stroke-width="2"/>
- <circle cx="35" cy="24" r="7" fill="#161015"/><circle cx="145" cy="24" r="7" fill="#161015"/>
- <circle cx="35" cy="116" r="7" fill="#161015"/><circle cx="145" cy="116" r="7" fill="#161015"/>
- <g stroke="#fff" stroke-width="1.5">
- <circle cx="75" cy="58" r="9" fill="#ff4f83"/>
- <circle cx="100" cy="57" r="9" fill="#ffcc3e"/>
- <circle cx="84" cy="83" r="9" fill="#36c8ed"/>
- <circle cx="106" cy="83" r="9" fill="#52cf87"/>
- <circle cx="90" cy="70" r="9" fill="url(#rainbow)"/>
- </g>
  `,
 
  /* CHESS */
@@ -686,15 +664,15 @@ function artwork(type){
 /* GAMES DATABASE */
 const games=[
  {
+  id:"pridecarrom",name:"PRIDE CARROM",
+  subtitle:"Royal Board • AI Bot & Multiplayer",
+  color:"#e6b86a",artbg:"#4b2c19",artglow:"#e6b86a66",
+  url:"pride-carrom.html",isFavorite:false
+ },
+ {
   id:"carrom2",name:"CARROM",subtitle:"Classic Carrom Board",
   color:"#ff65c8",artbg:"#402515",artglow:"#ffb65c55",
   url:"https://foony.com/games/carrom",isFavorite:false
- },
- {
-  id:"pridecarrom",name:"PRIDE CARROM",
-  subtitle:"Private Rooms • 2 & 4 Players",
-  color:"#e6b86a",artbg:"#4b2c19",artglow:"#e6b86a55",
-  url:"",isFavorite:false,underDevelopment:true
  },
  {
   id:"chess",name:"CHESS",subtitle:"Online Chess Game",
@@ -884,6 +862,12 @@ function launchGame(){
  const url=selectedGame.url;
  if(!url){
   showToast("This game is coming soon!");
+  return;
+ }
+
+ // Open internal Mini App pages (like pride-carrom.html) directly inside Telegram WebView
+ if(!url.startsWith("http")){
+  window.location.href=url;
   return;
  }
 
